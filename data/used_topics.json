@@ -207,6 +207,12 @@
       "topic": "Der Aesthetic-Usability-Effect: Warum ein schönes Design automatisch vertrauenswürdiger wirkt",
       "date_used": "2026-11-27",
       "summary": "Kurosu, M. & Kashimura, K. (1995), \"Apparent usability vs. inherent usability\", CHI 1995 Conference Companion (Hitachi-ATM-Studie): Nutzer:innen bewerteten aesthetisch ansprechendere Interfaces als leichter bedienbar, obwohl die tatsaechliche Bedienbarkeit identisch war. Vielfach repliziert und u.a. von der Nielsen Norman Group als \"Aesthetic-Usability Effect\" dokumentiert. Praktische Konsequenz fuer Websites: visuelle Qualitaet (Weissraum, Farbkonsistenz, Typografie-Hierarchie, echte statt generische Bilder) schafft Vertrauen, bevor die Bedienung ueberhaupt getestet wird - ersetzt aber keine echten Usability-Tests, da der Effekt echte Bedienprobleme eher verschleiert als loest."
+    },
+    {
+      "category": "Design & UX",
+      "topic": "Typografische Hierarchie: Wie Größe, Gewicht und Abstand den Blick lenken",
+      "date_used": "2026-11-30",
+      "summary": "Gestaltpsychologie / Gesetz der Naehe (Max Wertheimer, 1923) sowie C.R.A.P.-Prinzipien (Contrast, Repetition, Alignment, Proximity) aus Robin Williams' 'The Non-Designer's Design Book', ergaenzt durch Nielsen Norman Group Artikel zu visueller/typografischer Hierarchie: Groesse, Gewicht, Farbe und Abstand signalisieren Wichtigkeit und lenken den Blick, bevor bewusst gelesen wird. Praktische Konsequenz fuer Websites: Schriftgroessen/-gewichte klar abstufen, eine Akzentfarbe gezielt einsetzen und Abstand bewusst zur Gruppierung nutzen statt alle Elemente gleich zu gewichten."
     }
   ]
 }

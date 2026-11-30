@@ -148,134 +148,135 @@ async function main() {
 
   // === SVG VISUALS ===
 
-  // Browser-Fenster-Mockup: unruhig/ungeordnet vs. aufgeraeumt
-  function browserMockupSvg(style) {
-    const rough = style === 'rough';
-    const barColor = rough ? 'rgba(255,255,255,0.22)' : '#00C2B8';
-    const dotColor = rough ? 'rgba(255,255,255,0.25)' : '#CBA35C';
-    const frame = rough ? 'rgba(255,255,255,0.14)' : 'rgba(0,194,184,0.4)';
-    const cardFill = rough ? 'rgba(255,255,255,0.04)' : 'rgba(0,194,184,0.07)';
-    const lines = rough
-      ? [{ x: 28, y: 92, w: 200 }, { x: 28, y: 126, w: 140 }, { x: 28, y: 160, w: 224 }, { x: 28, y: 194, w: 110 }, { x: 28, y: 228, w: 174 }]
-      : [{ x: 28, y: 100, w: 180 }, { x: 28, y: 150, w: 180 }, { x: 28, y: 200, w: 110 }];
-    const lineHeight = rough ? 14 : 20;
-    const rects = lines.map((l) => `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${lineHeight}" rx="${lineHeight / 2}" fill="${barColor}"/>`).join('');
+  // Textwand: gleich grosse, gleich gewichtete Zeilen ohne jede Hierarchie
+  function textWallSvg() {
+    const barColor = 'rgba(255,255,255,0.22)';
+    const widths = [220, 180, 224, 150, 200, 170];
+    const rects = widths.map((w, i) => `<rect x="20" y="${24 + i * 44}" width="${w}" height="22" rx="11" fill="${barColor}"/>`).join('');
     return `<svg width="260" height="300" viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg">
-      <rect x="4" y="4" width="252" height="292" rx="26" fill="${cardFill}" stroke="${frame}" stroke-width="3"/>
-      <circle cx="30" cy="34" r="8" fill="${dotColor}"/>
-      <circle cx="56" cy="34" r="8" fill="${dotColor}"/>
-      <circle cx="82" cy="34" r="8" fill="${dotColor}"/>
-      <line x1="4" y1="58" x2="256" y2="58" stroke="${frame}" stroke-width="2"/>
+      <rect x="4" y="4" width="252" height="292" rx="26" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.14)" stroke-width="3"/>
       ${rects}
     </svg>`;
   }
 
-  // Schild (Vertrauen) + Funken (Aesthetik) als Prinzip-Illustration
-  function trustAestheticSvg() {
+  // Auge, das ohne klare Rangfolge wild in alle Richtungen springt
+  function scanEyeSvg() {
+    const jump = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="rgba(255,255,255,0.35)" stroke-width="5" stroke-linecap="round"/>`;
     return `<svg width="260" height="300" viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg">
-      <path d="M130 18 L214 50 V140 C214 205 178 250 130 278 C82 250 46 205 46 140 V50 Z" fill="rgba(41,82,255,0.12)" stroke="#2952FF" stroke-width="6"/>
-      <path d="M92 150 L116 176 L168 112" fill="none" stroke="#2952FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M196 36 L204 54 L222 60 L204 66 L196 84 L188 66 L170 60 L188 54 Z" fill="#CBA35C"/>
-      <path d="M50 24 L55 35 L66 39 L55 43 L50 54 L45 43 L34 39 L45 35 Z" fill="#CBA35C"/>
+      <ellipse cx="130" cy="150" rx="104" ry="60" fill="none" stroke="#EF4444" stroke-width="6"/>
+      <circle cx="130" cy="150" r="30" fill="#EF4444"/>
+      <circle cx="130" cy="150" r="12" fill="#14161A"/>
+      ${jump(130, 50, 130, 20)}
+      ${jump(60, 60, 38, 38)}
+      ${jump(200, 60, 222, 38)}
+      ${jump(60, 240, 38, 262)}
+      ${jump(200, 240, 222, 262)}
+      ${jump(130, 250, 130, 280)}
+    </svg>`;
+  }
+
+  // Gestaltgesetz der Naehe: gruppierte Punkte vs. isolierter Einzelpunkt
+  function proximitySvg() {
+    const dot = (x, y, fill) => `<circle cx="${x}" cy="${y}" r="15" fill="${fill}"/>`;
+    const cluster = [dot(72, 112, '#00C2B8'), dot(104, 112, '#00C2B8'), dot(72, 144, '#00C2B8'), dot(104, 144, '#00C2B8')].join('');
+    return `<svg width="260" height="300" viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="4" width="252" height="292" rx="26" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.14)" stroke-width="3"/>
+      <rect x="48" y="90" width="84" height="84" rx="20" fill="rgba(0,194,184,0.12)" stroke="#00C2B8" stroke-width="3"/>
+      ${cluster}
+      ${dot(210, 220, 'rgba(255,255,255,0.3)')}
     </svg>`;
   }
 
   // === SLIDE 1: HOOK ===
   const slide1 = slideBase([
-    badge('ÜBERRASCHEND'),
-    headline('Schönheit täuscht dein Gehirn — sofort', 44),
-    subline('Ein psychologischer Bias lässt hübsche Websites sofort vertrauenswürdiger wirken, unabhängig von der echten Bedienbarkeit.'),
-    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '20px' } },
-      h('div', { style: { display: 'flex', gap: '16px', justifyContent: 'center' } },
-        svgImg(browserMockupSvg('rough'), 260, 300),
-        svgImg(browserMockupSvg('clean'), 260, 300)),
-      tagCard('GLEICHE FUNKTION', 'Beide Interfaces tun exakt dasselbe — nur eines wirkt vertrauenswürdiger.')),
-    keyLearning('Diese Einschätzung passiert unbewusst, in Sekundenbruchteilen.', true),
+    badge('WUSSTEST DU?'),
+    headline('Wenn alles gleich aussieht, liest niemand mehr richtig', 42),
+    subline('Warum deine Website-Texte Besucher verlieren, bevor sie überhaupt gelesen werden.'),
+    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: '20px' } },
+      svgImg(textWallSvg(), 260, 300),
+      tagCard('OHNE HIERARCHIE', 'Jede Zeile gleich groß, gleich schwer, gleich wichtig — oder eben: gleich unwichtig.')),
     footer(),
   ]);
 
-  // === SLIDE 2: DIE STUDIE ===
+  // === SLIDE 2: DAS PROBLEM ===
   const slide2 = slideBase([
-    badge('AESTHETIC-USABILITY-EFFECT'),
-    headline('1995 mit Geldautomaten nachgewiesen', 42),
-    subline('Kurosu und Kashimura testeten bei Hitachi ATM-Oberflächen mit exakt derselben Funktion, aber unterschiedlichem Design.'),
-    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center' } },
-      quoteBox('Testpersonen hielten die ästhetisch ansprechenderen Oberflächen für leichter bedienbar — unabhängig von der tatsächlichen, identischen Bedienbarkeit.', 'KUROSU & KASHIMURA · HITACHI-STUDIE, CHI 1995')),
+    badge('DAS PROBLEM'),
+    headline('Besucher lesen nicht — sie scannen', 44),
+    subline('Ohne klare optische Rangfolge weiß das Auge nicht, wo es zuerst hinschauen soll.'),
+    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: '20px' } },
+      svgImg(scanEyeSvg(), 260, 300)),
+    keyLearning('Und deshalb braucht jede Seite eine klare Rangordnung.', true),
     footer(),
   ]);
 
-  // === SLIDE 3: DIE FOLGE (KETTENREAKTION) ===
+  // === SLIDE 3: DAS PRINZIP ===
   const slide3 = slideBase([
-    badge('DIE FOLGE'),
-    headline('Der Effekt wirkt wie eine Kettenreaktion', 40),
-    subline('Vom ersten Blick bis zum Vertrauen — in drei Schritten.'),
-    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '6px' } },
-      tagCard('AUSLÖSER', 'Ein stimmiges, durchdachtes Design fällt sofort auf'),
-      arrowConnector(),
-      tagCard('REAKTION', 'Das Gehirn überträgt den positiven Eindruck automatisch auf die ganze Seite'),
-      arrowConnector(),
-      tagCard('FOLGE', 'Mehr Vertrauen und Geduld — oft bevor irgendetwas wirklich genutzt wurde')),
-    footer(),
-  ]);
-
-  // === SLIDE 4: ABER VORSICHT (ERWARTUNG VS REALITÄT) ===
-  const slide4 = slideBase([
-    badge('ABER VORSICHT'),
-    headline('Schön ersetzt keine echte Bedienbarkeit', 40),
-    subline('Bei Tests übersehen Nutzer:innen eher Fehler, wenn das Design gefällt — das Problem bleibt trotzdem.'),
-    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '14px' } },
-      h('div', { style: { display: 'flex', gap: '14px' } },
-        h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '20px', padding: '26px', gap: '12px' } },
-          h('span', { style: { display: 'flex', fontSize: '21px', fontWeight: 700, fontFamily: 'Manrope', letterSpacing: '2px', color: C.textMuted } }, 'ERWARTUNG'),
-          h('div', { style: { display: 'flex', width: '100%', height: '4px', backgroundColor: C.cardBorder, borderRadius: '2px' } }),
-          h('span', { style: { display: 'flex', fontSize: '24px', fontWeight: 600, fontFamily: 'Inter', color: C.textSoft, lineHeight: '1.4' } }, 'Die Website funktioniert auch wirklich gut')),
-        h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', backgroundColor: C.text, borderRadius: '20px', padding: '26px', gap: '12px' } },
-          h('span', { style: { display: 'flex', fontSize: '21px', fontWeight: 700, fontFamily: 'Manrope', letterSpacing: '2px', color: 'rgba(20,22,26,0.5)' } }, 'REALITÄT'),
-          h('div', { style: { display: 'flex', width: '100%', height: '4px', backgroundColor: 'rgba(20,22,26,0.15)', borderRadius: '2px' } }),
-          h('span', { style: { display: 'flex', fontSize: '24px', fontWeight: 600, fontFamily: 'Inter', color: '#14161A', lineHeight: '1.4' } }, 'Sie wirkt im ersten Moment nur gut')))),
-    keyLearning('Echte Usability-Probleme verschwinden dadurch nicht — sie fallen nur später auf.', true),
-    footer(),
-  ]);
-
-  // === SLIDE 5: DAS PRINZIP ===
-  const slide5 = slideBase([
     badge('DAS PRINZIP'),
-    headline('Design ist eine Vertrauensfrage, kein Deko-Extra', 38),
-    subline('Visuelle Qualität entscheidet mit, ob jemand bleibt — oft bevor die Bedienung überhaupt getestet wird.'),
-    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: '22px' } },
-      svgImg(trustAestheticSvg(), 260, 300),
-      tagCard('UNBEWUSST', 'Dieses Urteil fällt automatisch, lange bevor Besucher:innen bewusst urteilen.')),
+    headline('Typografische Hierarchie lenkt den Blick', 40),
+    subline('Größe, Gewicht, Farbe und Abstand signalisieren: Das ist wichtig — das ist Kontext.'),
+    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center' } },
+      h('div', { style: { display: 'flex', flexDirection: 'column', gap: '20px', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '20px', padding: '36px' } },
+        h('span', { style: { display: 'flex', fontSize: '48px', fontWeight: 800, fontFamily: 'Manrope', color: C.text, letterSpacing: '-1px' } }, 'Headline (H1)'),
+        h('span', { style: { display: 'flex', fontSize: '32px', fontWeight: 700, fontFamily: 'Manrope', color: C.accent2 } }, 'Zwischenüberschrift (H2)'),
+        h('span', { style: { display: 'flex', fontSize: '25px', fontWeight: 500, fontFamily: 'Inter', color: C.textSoft, lineHeight: '1.4' } }, 'Fließtext in normaler Größe und normalem Gewicht (Body)'))),
+    keyLearning('Und deshalb ist Hierarchie keine Stilfrage, sondern eine Lesehilfe.'),
     footer(),
   ]);
 
-  // === SLIDE 6: KONKRET (2x2 GRID) ===
+  // === SLIDE 4: DIE PSYCHOLOGIE DAHINTER ===
+  const slide4 = slideBase([
+    badge('DIE PSYCHOLOGIE DAHINTER'),
+    headline('Das Gehirn gruppiert automatisch, was nah beieinander steht', 36),
+    subline('Gestaltpsychologie / Gesetz der Nähe (Max Wertheimer, 1923): Nah beieinander stehende Elemente wirken zusammengehörig.'),
+    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' } },
+      svgImg(proximitySvg(), 260, 300)),
+    keyLearning('Und deshalb wirkt Abstand selbst wie eine unsichtbare Überschrift.'),
+    footer(),
+  ]);
+
+  // === SLIDE 5: DAS WERKZEUG (C.R.A.P.) ===
+  const slide5 = slideBase([
+    badge('DAS WERKZEUG'),
+    headline('Contrast. Repetition. Alignment. Proximity.', 36),
+    subline('Die vier Grundprinzipien aus Robin Williams\' Klassiker „The Non-Designer\'s Design Book" (C.R.A.P.).'),
+    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '12px' } },
+      tagCard('KONTRAST', 'Unterschiede bewusst setzen, statt alles gleich aussehen zu lassen'),
+      tagCard('WIEDERHOLUNG', 'Konsistente Muster schaffen Wiedererkennung'),
+      tagCard('AUSRICHTUNG', 'Jedes Element hat eine sichtbare Verbindung zu den anderen'),
+      tagCard('NÄHE', 'Zusammengehöriges nah beieinander platzieren')),
+    keyLearning('Und deshalb reichen diese vier Hebel für fast jedes Layout-Problem.'),
+    footer(),
+  ]);
+
+  // === SLIDE 6: HÄUFIGER FEHLER (FLACH VS. HIERARCHISCH) ===
   const slide6 = slideBase([
-    badge('KONKRET'),
-    headline('Diese vier Stellschrauben zahlen sich aus', 38),
+    badge('HÄUFIGER FEHLER'),
+    headline('Ein Button, eine Headline, ein Ton — alles gleich wichtig?', 34),
+    subline('Wenn jedes Element gleich laut schreit, hört man am Ende gar nichts mehr.'),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '14px' } },
       h('div', { style: { display: 'flex', gap: '14px' } },
-        tagCard('WEISSRAUM', 'Luft zum Atmen schafft Klarheit statt Enge'),
-      ),
-      h('div', { style: { display: 'flex', gap: '14px' } },
-        tagCard('FARBKONSISTENZ', 'Eine Akzentfarbe konsequent wiederverwenden'),
-      ),
-      h('div', { style: { display: 'flex', gap: '14px' } },
-        tagCard('TYPOGRAFIE', 'Klare Hierarchie zwischen Headline und Text'),
-      ),
-      h('div', { style: { display: 'flex', gap: '14px' } },
-        tagCard('ECHTE BILDER', 'Keine generischen Stockfotos verwenden'),
-      )),
+        h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', backgroundColor: C.cardBg, border: `1px solid ${C.red}`, borderRadius: '20px', padding: '26px', gap: '14px' } },
+          h('span', { style: { display: 'flex', fontSize: '20px', fontWeight: 700, fontFamily: 'Manrope', letterSpacing: '2px', color: C.red } }, 'ALLES GLEICH GROSS'),
+          h('span', { style: { display: 'flex', fontSize: '24px', fontWeight: 600, fontFamily: 'Inter', color: C.textSoft } }, 'Titel'),
+          h('span', { style: { display: 'flex', fontSize: '24px', fontWeight: 600, fontFamily: 'Inter', color: C.textSoft } }, 'Text'),
+          h('span', { style: { display: 'flex', fontSize: '24px', fontWeight: 600, fontFamily: 'Inter', color: C.textSoft } }, 'Button')),
+        h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', backgroundColor: C.cardBg, border: `1px solid ${C.green}`, borderRadius: '20px', padding: '26px', gap: '10px' } },
+          h('span', { style: { display: 'flex', fontSize: '20px', fontWeight: 700, fontFamily: 'Manrope', letterSpacing: '2px', color: C.green } }, 'KLARE RANGFOLGE'),
+          h('span', { style: { display: 'flex', fontSize: '34px', fontWeight: 800, fontFamily: 'Manrope', color: C.text } }, 'Titel'),
+          h('span', { style: { display: 'flex', fontSize: '21px', fontWeight: 500, fontFamily: 'Inter', color: C.textMuted } }, 'Text'),
+          h('span', { style: { display: 'flex', fontSize: '24px', fontWeight: 700, fontFamily: 'Manrope', color: C.accent2 } }, 'Button')))),
+    keyLearning('Und deshalb gilt: nicht alles kann Priorität Nummer eins sein.', true),
     footer(),
   ]);
 
-  // === SLIDE 7: TAKEAWAYS ===
+  // === SLIDE 7: ZUM MITNEHMEN ===
   const slide7 = slideBase([
-    badge('DEINE TAKEAWAYS'),
-    headline('Die 3 wichtigsten Learnings', 46),
+    badge('ZUM MITNEHMEN'),
+    headline('3 Hebel für sofort bessere Hierarchie', 42),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '14px' } },
-      learningCard('01', 'Visuelle Qualität als echten Vertrauensfaktor behandeln', 33),
-      learningCard('02', 'Konsistenz bei Farben, Abständen und Typografie schaffen', 67),
-      learningCard('03', 'Schönes Design ersetzt keine echten Usability-Tests', 100)),
+      learningCard('01', 'Größe & Gewicht klar abstufen', 33),
+      learningCard('02', 'Eine Akzentfarbe gezielt einsetzen', 67),
+      learningCard('03', 'Abstand nutzen, um zu gruppieren', 100)),
     footer(),
   ]);
 
@@ -284,14 +285,14 @@ async function main() {
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: '36px' } },
       bdLogoImg(C.text, 96),
       h('span', { style: { display: 'flex', fontSize: '38px', fontWeight: 800, fontFamily: 'Manrope', color: C.text, textAlign: 'center', lineHeight: '1.3' } },
-        'Wirkt deine Website auf den ersten Blick vertrauenswürdig?'),
+        'Deine Website-Texte verdienen eine klare Rangfolge'),
       h('span', { style: { display: 'flex', fontSize: '30px', fontWeight: 600, fontFamily: 'Inter', color: C.textSoft, textAlign: 'center', lineHeight: '1.4' } },
-        'Folge @benarodigital für mehr Website-Wissen, das wirkt.')),
+        'Speichere dir diesen Post oder folge @benarodigital für mehr Website-Wissen.')),
     footer(),
   ]);
 
   const slides = [slide1, slide2, slide3, slide4, slide5, slide6, slide7, slide8];
-  const todayDir = process.argv[2] || '2026-11-27';
+  const todayDir = process.argv[2] || '2026-11-30';
   const outDir = path.join(__dirname, 'output', `carousel_${todayDir}`, 'slides');
 
   for (let i = 0; i < slides.length; i++) {
