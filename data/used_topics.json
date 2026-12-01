@@ -207,6 +207,12 @@
       "topic": "Der Aesthetic-Usability-Effect: Warum ein schönes Design automatisch vertrauenswürdiger wirkt",
       "date_used": "2026-11-27",
       "summary": "Kurosu, M. & Kashimura, K. (1995), \"Apparent usability vs. inherent usability\", CHI 1995 Conference Companion (Hitachi-ATM-Studie): Nutzer:innen bewerteten aesthetisch ansprechendere Interfaces als leichter bedienbar, obwohl die tatsaechliche Bedienbarkeit identisch war. Vielfach repliziert und u.a. von der Nielsen Norman Group als \"Aesthetic-Usability Effect\" dokumentiert. Praktische Konsequenz fuer Websites: visuelle Qualitaet (Weissraum, Farbkonsistenz, Typografie-Hierarchie, echte statt generische Bilder) schafft Vertrauen, bevor die Bedienung ueberhaupt getestet wird - ersetzt aber keine echten Usability-Tests, da der Effekt echte Bedienprobleme eher verschleiert als loest."
+    },
+    {
+      "category": "Design & UX",
+      "topic": "Typografische Hierarchie: Wie Schriftgröße und -gewicht die Lesereihenfolge steuern",
+      "date_used": "2026-12-01",
+      "summary": "Etabliertes Prinzip der typografischen Hierarchie, strukturiert u.a. im Material-Design-\"Type-Scale\"-System von Google (feste Groessen-/Gewichtsstufen von Display bis Label) sowie in WCAG 2.1 Erfolgskriterium 1.4.1 \"Use of Color\" (W3C): Bedeutung/Wichtigkeit darf nicht allein ueber Farbe vermittelt werden, da sonst z.B. Menschen mit Farbfehlsichtigkeit die Struktur nicht erkennen koennen. Praktische Konsequenz fuer Websites: zwei bis drei klar unterscheidbare Ebenen (Headline, Zwischentitel, Fliesstext) ueber Groesse UND Schriftgewicht definieren, Fliesstext dabei gut lesbar halten (gaengige Web-Konvention: nicht kleiner als 16px)."
     }
   ]
 }

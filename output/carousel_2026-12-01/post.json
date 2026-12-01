@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-01",
+  "channelId": "6a65265be2638b94d7d55993",
+  "caption": "Dein Blick liest nicht den Inhalt zuerst – er liest die Schriftgröße. Ohne klare Größen- und Gewichtsstufen wirkt jede Zeile gleich wichtig, die Orientierung geht verloren. Zwei bis drei bewusste Ebenen schaffen Klarheit. Speichern nicht vergessen 📌\n\n#Webdesign #UXDesign #Typografie #Webagentur #WebsiteTipps",
+  "slides": [
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-01/slides/slide-01.png",
+      "altText": "Dunkle Slide mit Badge TEST und Headline Dein Blick folgt nicht dem Inhalt er folgt der Schriftgröße, darunter zwei Textblöcke im Vergleich: links gleich große Zeilen ohne Struktur, rechts eine türkise Headline-Zeile mit abgestuften kleineren Zeilen darunter."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-01/slides/slide-02.png",
+      "altText": "Slide mit Badge TYPOGRAFISCHE HIERARCHIE und Headline Ein jahrhundertealtes Prinzip für Bildschirme übersetzt, darunter eine hervorgehobene Textbox zum Type-Scale-System von Google Material Design."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-01/slides/slide-03.png",
+      "altText": "Slide DIE FOLGE mit drei verbundenen Kärtchen Auslöser, Reaktion und Folge, durch Pfeile verbunden, die zeigen wie fehlende Schrift-Hierarchie zu Aufmerksamkeitsverlust führt."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-01/slides/slide-04.png",
+      "altText": "Slide ABER VORSICHT mit zwei Kontrast-Karten Nur Farbe und Größe plus Gewicht, die den Unterschied zwischen reiner Farbmarkierung und echter visueller Hierarchie zeigen, darunter ein roter Hinweis zu WCAG 1.4.1."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-01/slides/slide-05.png",
+      "altText": "Slide DAS PRINZIP mit einer Balkengrafik aus fünf absteigend großen, farbigen Säulen von Blau über Türkis bis Gold, die eine Typo-Skala von Display bis Label darstellen, darunter ein Hinweis-Kärtchen KONTRAST STATT VIELFALT."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-01/slides/slide-06.png",
+      "altText": "Slide KONKRET mit vier gestapelten Karten Headline, Zwischentitel, Fließtext und Kontrast sichern als konkrete Stellschrauben für typografische Hierarchie."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-01/slides/slide-07.png",
+      "altText": "Slide DEINE TAKEAWAYS mit drei nummerierten Lernkarten und Fortschrittsbalken zu Textgrößen, Farbkontrast nach WCAG und lesbarem Fließtext ab 16px."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-01/slides/slide-08.png",
+      "altText": "Abschluss-Slide mit großem Benaro-Digital-Monogramm und der Frage Findet dein Blick auf deiner Website sofort den wichtigsten Satz, darunter Aufruf @benarodigital zu folgen."
+    }
+  ]
+}
