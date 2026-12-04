@@ -148,148 +148,92 @@ async function main() {
 
   // === SVG VISUALS ===
 
-  // Browser-Fenster-Mockup: unruhig/ungeordnet vs. aufgeraeumt
-  function browserMockupSvg(style) {
-    const rough = style === 'rough';
-    const barColor = rough ? 'rgba(255,255,255,0.22)' : '#00C2B8';
-    const dotColor = rough ? 'rgba(255,255,255,0.25)' : '#CBA35C';
-    const frame = rough ? 'rgba(255,255,255,0.14)' : 'rgba(0,194,184,0.4)';
-    const cardFill = rough ? 'rgba(255,255,255,0.04)' : 'rgba(0,194,184,0.07)';
-    const lines = rough
-      ? [{ x: 28, y: 92, w: 200 }, { x: 28, y: 126, w: 140 }, { x: 28, y: 160, w: 224 }, { x: 28, y: 194, w: 110 }, { x: 28, y: 228, w: 174 }]
-      : [{ x: 28, y: 100, w: 180 }, { x: 28, y: 150, w: 180 }, { x: 28, y: 200, w: 110 }];
-    const lineHeight = rough ? 14 : 20;
-    const rects = lines.map((l) => `<rect x="${l.x}" y="${l.y}" width="${l.w}" height="${lineHeight}" rx="${lineHeight / 2}" fill="${barColor}"/>`).join('');
-    return `<svg width="260" height="300" viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg">
-      <rect x="4" y="4" width="252" height="292" rx="26" fill="${cardFill}" stroke="${frame}" stroke-width="3"/>
-      <circle cx="30" cy="34" r="8" fill="${dotColor}"/>
-      <circle cx="56" cy="34" r="8" fill="${dotColor}"/>
-      <circle cx="82" cy="34" r="8" fill="${dotColor}"/>
-      <line x1="4" y1="58" x2="256" y2="58" stroke="${frame}" stroke-width="2"/>
-      ${rects}
-    </svg>`;
-  }
-
-  // Textbloecke ohne vs. mit klarer Groessen-/Gewichtshierarchie
-  function typeHierarchySvg(style) {
-    const hierarchy = style === 'hierarchy';
-    const frame = hierarchy ? 'rgba(0,194,184,0.4)' : 'rgba(255,255,255,0.14)';
-    const cardFill = hierarchy ? 'rgba(0,194,184,0.07)' : 'rgba(255,255,255,0.04)';
-    let rows;
-    if (hierarchy) {
-      rows = [
-        { y: 40, w: 180, h: 26, c: '#00C2B8' },
-        { y: 78, w: 150, h: 16, c: 'rgba(255,255,255,0.55)' },
-        { y: 120, w: 200, h: 10, c: 'rgba(255,255,255,0.25)' },
-        { y: 140, w: 190, h: 10, c: 'rgba(255,255,255,0.25)' },
-        { y: 160, w: 140, h: 10, c: 'rgba(255,255,255,0.25)' },
-        { y: 200, w: 200, h: 10, c: 'rgba(255,255,255,0.25)' },
-        { y: 220, w: 170, h: 10, c: 'rgba(255,255,255,0.25)' },
-      ];
-    } else {
-      rows = [40, 70, 100, 130, 160, 190, 220, 250].map((y) => ({ y, w: 200 - (y % 60), h: 14, c: 'rgba(255,255,255,0.22)' }));
-    }
-    const rects = rows.map((r) => `<rect x="28" y="${r.y}" width="${r.w}" height="${r.h}" rx="${r.h / 2}" fill="${r.c}"/>`).join('');
-    return `<svg width="260" height="300" viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg">
-      <rect x="4" y="4" width="252" height="292" rx="26" fill="${cardFill}" stroke="${frame}" stroke-width="3"/>
-      ${rects}
-    </svg>`;
-  }
-
-  // Material-Design-Type-Scale als Treppen-Illustration (Display -> Label)
-  function typeScaleSvg() {
-    const base = 270;
-    const steps = [
-      { h: 230, w: 54, c: '#2952FF' },
-      { h: 176, w: 54, c: 'rgba(41,82,255,0.75)' },
-      { h: 128, w: 54, c: '#00C2B8' },
-      { h: 86, w: 54, c: 'rgba(0,194,184,0.6)' },
-      { h: 50, w: 54, c: '#CBA35C' },
-    ];
-    const bars = steps.map((s, i) => `<rect x="${28 + i * 68}" y="${base - s.h}" width="${s.w}" height="${s.h}" rx="10" fill="${s.c}"/>`).join('');
-    return `<svg width="380" height="300" viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg">
-      <line x1="10" y1="${base}" x2="370" y2="${base}" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
-      ${bars}
+  // Drei Standort-Pins: zwei gut sichtbar, einer ausgegraut/unsichtbar
+  function localPinsSvg() {
+    const pin = (cx, fill, dim) => `
+      <path d="M${cx} 34 C${cx - 34} 34 ${cx - 34} 86 ${cx} 144 C${cx + 34} 86 ${cx + 34} 34 ${cx} 34 Z"
+        fill="${dim ? 'rgba(255,255,255,0.14)' : fill}" stroke="${dim ? 'rgba(255,255,255,0.22)' : fill}" stroke-width="2"/>
+      <circle cx="${cx}" cy="72" r="14" fill="${dim ? 'rgba(20,22,26,0.5)' : '#14161A'}"/>`;
+    return `<svg width="380" height="170" viewBox="0 0 380 170" xmlns="http://www.w3.org/2000/svg">
+      ${pin(60, '#00C2B8', false)}
+      ${pin(190, '#9AA0AB', true)}
+      ${pin(320, '#2952FF', false)}
     </svg>`;
   }
 
   // === SLIDE 1: HOOK ===
   const slide1 = slideBase([
-    badge('TEST'),
-    headline('Dein Blick folgt nicht dem Inhalt — er folgt der Schriftgröße', 42),
-    subline('Ohne klare Unterschiede in Größe und Gewicht entscheidet der Zufall, was zuerst gelesen wird.'),
-    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '20px' } },
-      h('div', { style: { display: 'flex', gap: '16px', justifyContent: 'center' } },
-        svgImg(typeHierarchySvg('flat'), 260, 300),
-        svgImg(typeHierarchySvg('hierarchy'), 260, 300)),
-      tagCard('GLEICHER TEXT', 'Beide Blöcke zeigen denselben Inhalt — nur einer gibt eine Lesereihenfolge vor.')),
-    keyLearning('Ohne Hierarchie wirkt jede Zeile gleich wichtig — und keine.', true),
+    badge('WUSSTEST DU?'),
+    headline('Dein Unternehmen ist bei Google — aber in der lokalen Suche unsichtbar?', 42),
+    subline('Lokale Suchergebnisse folgen eigenen Regeln, getrennt von der normalen Google-Suche.'),
+    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '24px', alignItems: 'center' } },
+      svgImg(localPinsSvg(), 380, 170),
+      tagCard('DIESELBE BRANCHE', 'Drei Anbieter, dieselbe Suchanfrage — nur einer bleibt für Suchende unsichtbar.')),
+    keyLearning('Lokale Sichtbarkeit ist kein Zufall — sie folgt einem festen System.', true),
     footer(),
   ]);
 
-  // === SLIDE 2: KONTEXT MIT SYSTEM ===
+  // === SLIDE 2: KONTEXT MIT QUELLE ===
   const slide2 = slideBase([
-    badge('TYPOGRAFISCHE HIERARCHIE'),
-    headline('Ein jahrhundertealtes Prinzip, für Bildschirme übersetzt', 40),
-    subline('Schon im klassischen Schriftsatz steuerten Größe und Gewicht, was zuerst auffällt. Google überträgt das heute in ein festes System.'),
+    badge('LOKALE SEO'),
+    headline('Lokale Suche ist ein eigenes System', 44),
+    subline('Google wertet „Steuerberater Köln" anders aus als eine normale Websuche.'),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center' } },
-      quoteBox('Jede Rolle im System hat eine feste Größe und ein festes Gewicht — von Display-Text über Headline und Title bis zu Body und Label.', 'GOOGLE MATERIAL DESIGN · TYPE-SCALE-SYSTEM')),
+      quoteBox('Lokale Suchergebnisse basieren im Kern auf drei Faktoren: Relevanz, Entfernung und Prominenz.', 'GOOGLE BUSINESS PROFILE HELP · LOCAL SEARCH RANKING')),
     footer(),
   ]);
 
   // === SLIDE 3: DIE FOLGE (KETTENREAKTION) ===
   const slide3 = slideBase([
     badge('DIE FOLGE'),
-    headline('Fehlende Hierarchie kostet Aufmerksamkeit', 40),
-    subline('Vom ersten Blick bis zum Absprung — in drei Schritten.'),
+    headline('Ohne Profil zählst du bei keinem der drei Faktoren', 38),
+    subline('Vom fehlenden Eintrag bis zur verlorenen Anfrage — in drei Schritten.'),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '6px' } },
-      tagCard('AUSLÖSER', 'Alle Texte haben optisch dieselbe Größe und dasselbe Gewicht'),
+      tagCard('AUSLÖSER', 'Google Business Profile fehlt oder ist unvollständig gepflegt'),
       arrowConnector(),
-      tagCard('REAKTION', 'Das Gehirn findet keinen Einstiegspunkt und muss selbst sortieren'),
+      tagCard('REAKTION', 'Google kann Relevanz und Angebot nicht zuverlässig zuordnen'),
       arrowConnector(),
-      tagCard('FOLGE', 'Besucher:innen lesen quer, überspringen Wichtiges oder brechen ab')),
+      tagCard('FOLGE', 'Sichtbarkeit sinkt, die Konkurrenz erscheint zuerst')),
     footer(),
   ]);
 
-  // === SLIDE 4: ABER VORSICHT (NUR FARBE VS. GRÖSSE+GEWICHT) ===
+  // === SLIDE 4: DER WENDEPUNKT (ERWARTUNG VS. REALITÄT) ===
   const slide4 = slideBase([
-    badge('ABER VORSICHT'),
-    headline('Farbe allein ist keine Hierarchie', 42),
-    subline('Eine beliebte Abkürzung: Wichtiges nur farblich hervorheben. Als einziges Mittel reicht das nicht.'),
+    badge('DER WENDEPUNKT'),
+    headline('3 Faktoren entscheiden — nicht das Alter deines Eintrags', 38),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '14px' } },
       h('div', { style: { display: 'flex', gap: '14px' } },
         h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '20px', padding: '26px', gap: '12px' } },
-          h('span', { style: { display: 'flex', fontSize: '21px', fontWeight: 700, fontFamily: 'Manrope', letterSpacing: '2px', color: C.textMuted } }, 'NUR FARBE'),
+          h('span', { style: { display: 'flex', fontSize: '21px', fontWeight: 700, fontFamily: 'Manrope', letterSpacing: '2px', color: C.textMuted } }, 'WAS VIELE DENKEN'),
           h('div', { style: { display: 'flex', width: '100%', height: '4px', backgroundColor: C.cardBorder, borderRadius: '2px' } }),
-          h('span', { style: { display: 'flex', fontSize: '24px', fontWeight: 600, fontFamily: 'Inter', color: C.textSoft, lineHeight: '1.4' } }, 'Gleiche Größe, nur andere Farbe für Wichtiges')),
+          h('span', { style: { display: 'flex', fontSize: '24px', fontWeight: 600, fontFamily: 'Inter', color: C.textSoft, lineHeight: '1.4' } }, 'Wer zuerst da war, wird auch zuerst gefunden')),
         h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', backgroundColor: C.text, borderRadius: '20px', padding: '26px', gap: '12px' } },
-          h('span', { style: { display: 'flex', fontSize: '21px', fontWeight: 700, fontFamily: 'Manrope', letterSpacing: '2px', color: 'rgba(20,22,26,0.5)' } }, 'GRÖSSE + GEWICHT'),
+          h('span', { style: { display: 'flex', fontSize: '21px', fontWeight: 700, fontFamily: 'Manrope', letterSpacing: '2px', color: 'rgba(20,22,26,0.5)' } }, 'WAS GOOGLE PRÜFT'),
           h('div', { style: { display: 'flex', width: '100%', height: '4px', backgroundColor: 'rgba(20,22,26,0.15)', borderRadius: '2px' } }),
-          h('span', { style: { display: 'flex', fontSize: '24px', fontWeight: 600, fontFamily: 'Inter', color: '#14161A', lineHeight: '1.4' } }, 'Zusätzlich deutlich größer und fetter gesetzt')))),
-    keyLearning('WCAG 1.4.1 fordert: Bedeutung darf nicht allein über Farbe vermittelt werden.', true),
+          h('span', { style: { display: 'flex', fontSize: '24px', fontWeight: 600, fontFamily: 'Inter', color: '#14161A', lineHeight: '1.4' } }, 'Relevanz, Entfernung und Prominenz — unabhängig vom Alter des Eintrags')))),
+    keyLearning('Quelle: Google Business Profile Help, offizielle Dokumentation zu lokalen Ranking-Faktoren.', false),
     footer(),
   ]);
 
-  // === SLIDE 5: DAS PRINZIP ===
+  // === SLIDE 5: DIE 3 FAKTOREN IM DETAIL ===
   const slide5 = slideBase([
-    badge('DAS PRINZIP'),
-    headline('Zwei bis drei klare Ebenen reichen aus', 40),
-    subline('Headline, Zwischentitel, Fließtext — jede Ebene mit eigener Größe und eigenem Gewicht.'),
-    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: '22px' } },
-      svgImg(typeScaleSvg(), 380, 300),
-      tagCard('KONTRAST STATT VIELFALT', 'Wenige, klar unterscheidbare Stufen wirken strukturierter als viele ähnliche Zwischengrößen.')),
+    badge('DIE 3 FAKTOREN'),
+    headline('Relevanz, Entfernung, Prominenz', 42),
+    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '14px' } },
+      tagCard('RELEVANZ', 'Wie gut dein Profil zur konkreten Suchanfrage passt'),
+      tagCard('ENTFERNUNG', 'Räumliche Nähe zwischen Suchenden und Standort'),
+      tagCard('PROMINENZ', 'Bekanntheit, u.a. durch Bewertungen, Erwähnungen und Backlinks')),
     footer(),
   ]);
 
   // === SLIDE 6: KONKRET ===
   const slide6 = slideBase([
     badge('KONKRET'),
-    headline('So baust du die Ebenen auf', 40),
+    headline('So stärkst du alle drei Faktoren', 40),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '14px' } },
-      tagCard('HEADLINE', 'Größtes Gewicht, kräftige Schriftstärke, kurz gehalten'),
-      tagCard('ZWISCHENTITEL', 'Deutlich kleiner als die Headline, aber größer als der Fließtext'),
-      tagCard('FLIESSTEXT', 'Gut lesbar bleiben — gängige Web-Konvention: nicht kleiner als 16px'),
-      tagCard('KONTRAST SICHERN', 'Größe UND Gewicht unterscheiden, nicht nur die Farbe')),
+      tagCard('VOLLSTÄNDIGKEIT', 'Kategorie, Öffnungszeiten und Fotos aktuell halten'),
+      tagCard('NAP-KONSISTENZ', 'Name, Adresse, Telefonnummer überall identisch angeben'),
+      tagCard('ECHTE BEWERTUNGEN', 'Aktiv um Bewertungen bitten und auf sie antworten')),
     footer(),
   ]);
 
@@ -298,9 +242,9 @@ async function main() {
     badge('DEINE TAKEAWAYS'),
     headline('Die 3 wichtigsten Learnings', 46),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '14px' } },
-      learningCard('01', 'Mindestens zwei, besser drei klar unterscheidbare Textgrößen nutzen', 33),
-      learningCard('02', 'Hierarchie nie allein über Farbe lösen (WCAG 1.4.1)', 67),
-      learningCard('03', 'Fließtext konsequent gut lesbar halten, z.B. ab 16px', 100)),
+      learningCard('01', 'Lokales Ranking basiert auf Relevanz, Entfernung, Prominenz', 33),
+      learningCard('02', 'Ein vollständiges, aktuelles Google Business Profile ist die Grundlage', 67),
+      learningCard('03', 'NAP-Konsistenz und echte Bewertungen stärken die Prominenz', 100)),
     footer(),
   ]);
 
@@ -309,14 +253,14 @@ async function main() {
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: '36px' } },
       bdLogoImg(C.text, 96),
       h('span', { style: { display: 'flex', fontSize: '38px', fontWeight: 800, fontFamily: 'Manrope', color: C.text, textAlign: 'center', lineHeight: '1.3' } },
-        'Findet dein Blick auf deiner Website sofort den wichtigsten Satz?'),
+        'Ist dein Unternehmen lokal überhaupt auffindbar?'),
       h('span', { style: { display: 'flex', fontSize: '30px', fontWeight: 600, fontFamily: 'Inter', color: C.textSoft, textAlign: 'center', lineHeight: '1.4' } },
         'Folge @benarodigital für mehr Website-Wissen, das wirkt.')),
     footer(),
   ]);
 
   const slides = [slide1, slide2, slide3, slide4, slide5, slide6, slide7, slide8];
-  const todayDir = process.argv[2] || '2026-12-01';
+  const todayDir = process.argv[2] || new Date().toISOString().slice(0, 10);
   const outDir = path.join(__dirname, 'output', `carousel_${todayDir}`, 'slides');
 
   for (let i = 0; i < slides.length; i++) {
