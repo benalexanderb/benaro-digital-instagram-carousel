@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-07",
+  "channelId": "6a65265be2638b94d7d55993",
+  "caption": "Für einen Moment ist dein Text unsichtbar – der Browser wartet auf die Schriftart. Die CSS-Eigenschaft font-display entscheidet, ob das passiert, und beeinflusst sogar deine Core Web Vitals. Ist deine Website darauf vorbereitet?\n\n#Webdesign #Performance #CoreWebVitals #Webagentur #WebsiteTipps",
+  "slides": [
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-07/slides/slide-01.png",
+      "altText": "Drei Zeitpunkte des Schriftart-Ladens: Platzhalter-Linien, ein komplett leerer Kasten mit rotem Rahmen und darauffolgend sichtbare tuerkise Textlinien, dazu die Badge ACHTUNG und die Hook-Aussage, dass Text fuer einen Moment unsichtbar ist."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-07/slides/slide-02.png",
+      "altText": "Zitatkarte mit der Aussage, dass die CSS-Eigenschaft font-display bestimmt, ob Text unsichtbar bleibt oder sofort in einer Fallback-Schrift erscheint, Quelle: MDN Web Docs."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-07/slides/slide-03.png",
+      "altText": "Ursache-Wirkungs-Kette mit Pfeilen: Der Browser wartet auf die Web-Schriftart, dadurch bleibt der Textbereich kurzzeitig komplett leer, die Folge ist eine scheinbar unfertige Seite."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-07/slides/slide-04.png",
+      "altText": "Kontrastkarten: Links das Verhalten ohne font-display, bei dem Text unsichtbar bleiben kann, rechts font-display: swap, bei dem sofort eine Fallback-Schrift sichtbar ist."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-07/slides/slide-05.png",
+      "altText": "Drei Infokarten zu den font-display-Werten swap, fallback und optional mit jeweils kurzer Erklaerung ihres Ladeverhaltens."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-07/slides/slide-06.png",
+      "altText": "Drei konkrete Handlungskarten: font-display swap setzen, kritische Fonts per preload laden, Fallback-Schrift mit aehnlichen Metriken waehlen, um Layout-Verschiebungen zu vermeiden."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-07/slides/slide-07.png",
+      "altText": "Drei nummerierte Takeaway-Karten mit Fortschrittsbalken zu den wichtigsten Lernpunkten des Carousels ueber font-display und Web-Font-Ladeverhalten."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-07/slides/slide-08.png",
+      "altText": "Abschluss-Slide mit Benaro-Digital-Logo, der Frage ob die eigene Schriftart die Website ausbremst, und dem Aufruf, @benarodigital zu folgen."
+    }
+  ]
+}

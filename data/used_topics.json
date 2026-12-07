@@ -219,6 +219,12 @@
       "topic": "Lokale Google-Suche: Die 3 Faktoren hinter 'in deiner Naehe'",
       "date_used": "2026-12-04",
       "summary": "Google Business Profile Help / Google Search Central, offizielle Dokumentation zu lokalen Suchergebnissen: Lokales Ranking basiert auf drei Faktoren - Relevanz (wie gut ein Profil zur Suchanfrage passt), Entfernung (raeumliche Naehe zum Suchenden) und Prominenz (Bekanntheit, u.a. ueber Bewertungen, Erwaehnungen und Backlinks). Praktische Konsequenz fuer Unternehmen: ein vollstaendiges, aktuell gepflegtes Google Business Profile (Kategorie, Oeffnungszeiten, Fotos), konsistente NAP-Daten (Name, Adresse, Telefonnummer) ueberall im Netz und aktives Einholen echter Bewertungen staerken alle drei Faktoren gleichzeitig."
+    },
+    {
+      "category": "Performance & Ladezeit",
+      "topic": "font-display: Warum Web Fonts die Ladezeit und Core Web Vitals ausbremsen koennen",
+      "date_used": "2026-12-07",
+      "summary": "MDN Web Docs, CSS-Spezifikation zu @font-face / font-display sowie web.dev-Dokumentation zu Web-Font-Ladeverhalten: Ohne gesetztes font-display kann der Browser Text unsichtbar lassen, bis die Web-Schriftart vollstaendig geladen ist (Flash of Invisible Text, FOIT). Die Werte swap, fallback und optional steuern, wie schnell stattdessen eine Fallback-Schrift sichtbar wird. Praktische Konsequenz: font-display: swap setzen, kritische Fonts per <link rel=\"preload\"> laden und eine Fallback-Schrift mit aehnlichen Metriken waehlen, um Layout-Verschiebungen (Cumulative Layout Shift, ein Core-Web-Vital) beim Schriftaustausch zu reduzieren."
     }
   ]
 }
