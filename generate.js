@@ -148,92 +148,94 @@ async function main() {
 
   // === SVG VISUALS ===
 
-  // Drei Standort-Pins: zwei gut sichtbar, einer ausgegraut/unsichtbar
-  function localPinsSvg() {
-    const pin = (cx, fill, dim) => `
-      <path d="M${cx} 34 C${cx - 34} 34 ${cx - 34} 86 ${cx} 144 C${cx + 34} 86 ${cx + 34} 34 ${cx} 34 Z"
-        fill="${dim ? 'rgba(255,255,255,0.14)' : fill}" stroke="${dim ? 'rgba(255,255,255,0.22)' : fill}" stroke-width="2"/>
-      <circle cx="${cx}" cy="72" r="14" fill="${dim ? 'rgba(20,22,26,0.5)' : '#14161A'}"/>`;
-    return `<svg width="380" height="170" viewBox="0 0 380 170" xmlns="http://www.w3.org/2000/svg">
-      ${pin(60, '#00C2B8', false)}
-      ${pin(190, '#9AA0AB', true)}
-      ${pin(320, '#2952FF', false)}
+  // Drei Phasen des Font-Ladens: HTML da (schwach), Font laedt (unsichtbar/FOIT), fertig (voll sichtbar)
+  function foitTimelineSvg() {
+    const card = (x, barColor, borderColor) => `
+      <rect x="${x}" y="0" width="110" height="140" rx="14" fill="rgba(255,255,255,0.06)" stroke="${borderColor}" stroke-width="2"/>
+      <rect x="${x + 18}" y="30" width="74" height="10" rx="5" fill="${barColor}"/>
+      <rect x="${x + 18}" y="54" width="74" height="10" rx="5" fill="${barColor}"/>
+      <rect x="${x + 18}" y="78" width="50" height="10" rx="5" fill="${barColor}"/>
+    `;
+    return `<svg width="380" height="140" viewBox="0 0 380 140" xmlns="http://www.w3.org/2000/svg">
+      ${card(0, 'rgba(255,255,255,0.25)', 'rgba(255,255,255,0.18)')}
+      ${card(135, 'rgba(239,68,68,0.0)', 'rgba(239,68,68,0.45)')}
+      ${card(270, '#00C2B8', 'rgba(0,194,184,0.5)')}
     </svg>`;
   }
 
   // === SLIDE 1: HOOK ===
   const slide1 = slideBase([
-    badge('WUSSTEST DU?'),
-    headline('Dein Unternehmen ist bei Google — aber in der lokalen Suche unsichtbar?', 42),
-    subline('Lokale Suchergebnisse folgen eigenen Regeln, getrennt von der normalen Google-Suche.'),
+    badge('ACHTUNG'),
+    headline('Für einen Moment ist dein Text unsichtbar — nur wegen der Schriftart.', 40),
+    subline('Browser warten manchmal auf die Web-Schriftart, bevor sie überhaupt Text zeigen.'),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '24px', alignItems: 'center' } },
-      svgImg(localPinsSvg(), 380, 170),
-      tagCard('DIESELBE BRANCHE', 'Drei Anbieter, dieselbe Suchanfrage — nur einer bleibt für Suchende unsichtbar.')),
-    keyLearning('Lokale Sichtbarkeit ist kein Zufall — sie folgt einem festen System.', true),
+      svgImg(foitTimelineSvg(), 380, 140),
+      tagCard('IN DIESER ZEIT', 'Die Seite wirkt leer — der Inhalt ist da, aber (noch) nicht sichtbar.')),
+    keyLearning('Das nennt sich "Flash of Invisible Text" (FOIT) — und du kannst es steuern.', true),
     footer(),
   ]);
 
   // === SLIDE 2: KONTEXT MIT QUELLE ===
   const slide2 = slideBase([
-    badge('LOKALE SEO'),
-    headline('Lokale Suche ist ein eigenes System', 44),
-    subline('Google wertet „Steuerberater Köln" anders aus als eine normale Websuche.'),
+    badge('PERFORMANCE'),
+    headline('font-display ist eine CSS-Eigenschaft mit echtem Effekt', 42),
+    subline('Sie legt fest, wie der Browser mit Text umgeht, bevor die Schriftart geladen ist.'),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center' } },
-      quoteBox('Lokale Suchergebnisse basieren im Kern auf drei Faktoren: Relevanz, Entfernung und Prominenz.', 'GOOGLE BUSINESS PROFILE HELP · LOCAL SEARCH RANKING')),
+      quoteBox('Die CSS-Eigenschaft font-display bestimmt, ob Text unsichtbar bleibt oder sofort in einer Fallback-Schrift erscheint, während die Web-Schriftart lädt.', 'MDN WEB DOCS · CSS @FONT-FACE / FONT-DISPLAY')),
     footer(),
   ]);
 
   // === SLIDE 3: DIE FOLGE (KETTENREAKTION) ===
   const slide3 = slideBase([
     badge('DIE FOLGE'),
-    headline('Ohne Profil zählst du bei keinem der drei Faktoren', 38),
-    subline('Vom fehlenden Eintrag bis zur verlorenen Anfrage — in drei Schritten.'),
+    headline('Ohne font-display entscheidet oft der Browser-Standard', 38),
+    subline('Vom leeren Bildschirm bis zum schlechten ersten Eindruck.'),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '6px' } },
-      tagCard('AUSLÖSER', 'Google Business Profile fehlt oder ist unvollständig gepflegt'),
+      tagCard('AUSLÖSER', 'Browser wartet auf die Web-Schriftart, bevor Text gerendert wird'),
       arrowConnector(),
-      tagCard('REAKTION', 'Google kann Relevanz und Angebot nicht zuverlässig zuordnen'),
+      tagCard('REAKTION', 'Für kurze Zeit ist der Textbereich komplett leer (FOIT)'),
       arrowConnector(),
-      tagCard('FOLGE', 'Sichtbarkeit sinkt, die Konkurrenz erscheint zuerst')),
+      tagCard('FOLGE', 'Besucher sehen scheinbar eine unfertige oder leere Seite')),
     footer(),
   ]);
 
   // === SLIDE 4: DER WENDEPUNKT (ERWARTUNG VS. REALITÄT) ===
   const slide4 = slideBase([
     badge('DER WENDEPUNKT'),
-    headline('3 Faktoren entscheiden — nicht das Alter deines Eintrags', 38),
+    headline('font-display: swap zeigt sofort lesbaren Text', 38),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '14px' } },
       h('div', { style: { display: 'flex', gap: '14px' } },
         h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '20px', padding: '26px', gap: '12px' } },
-          h('span', { style: { display: 'flex', fontSize: '21px', fontWeight: 700, fontFamily: 'Manrope', letterSpacing: '2px', color: C.textMuted } }, 'WAS VIELE DENKEN'),
+          h('span', { style: { display: 'flex', fontSize: '21px', fontWeight: 700, fontFamily: 'Manrope', letterSpacing: '2px', color: C.textMuted } }, 'OHNE FONT-DISPLAY'),
           h('div', { style: { display: 'flex', width: '100%', height: '4px', backgroundColor: C.cardBorder, borderRadius: '2px' } }),
-          h('span', { style: { display: 'flex', fontSize: '24px', fontWeight: 600, fontFamily: 'Inter', color: C.textSoft, lineHeight: '1.4' } }, 'Wer zuerst da war, wird auch zuerst gefunden')),
+          h('span', { style: { display: 'flex', fontSize: '24px', fontWeight: 600, fontFamily: 'Inter', color: C.textSoft, lineHeight: '1.4' } }, 'Browser kann Text unsichtbar lassen, bis die Web-Schriftart vollständig geladen ist')),
         h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', backgroundColor: C.text, borderRadius: '20px', padding: '26px', gap: '12px' } },
-          h('span', { style: { display: 'flex', fontSize: '21px', fontWeight: 700, fontFamily: 'Manrope', letterSpacing: '2px', color: 'rgba(20,22,26,0.5)' } }, 'WAS GOOGLE PRÜFT'),
+          h('span', { style: { display: 'flex', fontSize: '21px', fontWeight: 700, fontFamily: 'Manrope', letterSpacing: '2px', color: 'rgba(20,22,26,0.5)' } }, 'MIT FONT-DISPLAY: SWAP'),
           h('div', { style: { display: 'flex', width: '100%', height: '4px', backgroundColor: 'rgba(20,22,26,0.15)', borderRadius: '2px' } }),
-          h('span', { style: { display: 'flex', fontSize: '24px', fontWeight: 600, fontFamily: 'Inter', color: '#14161A', lineHeight: '1.4' } }, 'Relevanz, Entfernung und Prominenz — unabhängig vom Alter des Eintrags')))),
-    keyLearning('Quelle: Google Business Profile Help, offizielle Dokumentation zu lokalen Ranking-Faktoren.', false),
+          h('span', { style: { display: 'flex', fontSize: '24px', fontWeight: 600, fontFamily: 'Inter', color: '#14161A', lineHeight: '1.4' } }, 'Text erscheint sofort in einer Fallback-Schrift und wechselt, sobald die Web-Schriftart da ist')))),
+    keyLearning('Quelle: MDN Web Docs, CSS-Spezifikation zu @font-face / font-display.', false),
     footer(),
   ]);
 
-  // === SLIDE 5: DIE 3 FAKTOREN IM DETAIL ===
+  // === SLIDE 5: DIE OPTIONEN IM DETAIL ===
   const slide5 = slideBase([
-    badge('DIE 3 FAKTOREN'),
-    headline('Relevanz, Entfernung, Prominenz', 42),
+    badge('DIE OPTIONEN'),
+    headline('swap, fallback, optional', 44),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '14px' } },
-      tagCard('RELEVANZ', 'Wie gut dein Profil zur konkreten Suchanfrage passt'),
-      tagCard('ENTFERNUNG', 'Räumliche Nähe zwischen Suchenden und Standort'),
-      tagCard('PROMINENZ', 'Bekanntheit, u.a. durch Bewertungen, Erwähnungen und Backlinks')),
+      tagCard('SWAP', 'Fallback-Text sofort sichtbar, Wechsel sobald die Web-Schriftart geladen ist'),
+      tagCard('FALLBACK', 'Kurze unsichtbare Phase, danach ein kurzes Zeitfenster zum Austausch'),
+      tagCard('OPTIONAL', 'Browser entscheidet selbst, ob die Web-Schriftart überhaupt nachgeladen wird')),
     footer(),
   ]);
 
   // === SLIDE 6: KONKRET ===
   const slide6 = slideBase([
     badge('KONKRET'),
-    headline('So stärkst du alle drei Faktoren', 40),
+    headline('So nutzt du font-display richtig', 40),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '14px' } },
-      tagCard('VOLLSTÄNDIGKEIT', 'Kategorie, Öffnungszeiten und Fotos aktuell halten'),
-      tagCard('NAP-KONSISTENZ', 'Name, Adresse, Telefonnummer überall identisch angeben'),
-      tagCard('ECHTE BEWERTUNGEN', 'Aktiv um Bewertungen bitten und auf sie antworten')),
+      tagCard('FONT-DISPLAY: SWAP', 'In der @font-face-Regel für Web-Schriften setzen'),
+      tagCard('PRELOAD FÜR KRITISCHE FONTS', '<link rel="preload"> für die im ersten Bildschirm genutzte Schrift'),
+      tagCard('LAYOUT-VERSCHIEBUNG VERMEIDEN', 'Fallback-Schrift mit ähnlichen Metriken wählen, um CLS beim Austausch zu reduzieren')),
     footer(),
   ]);
 
@@ -242,9 +244,9 @@ async function main() {
     badge('DEINE TAKEAWAYS'),
     headline('Die 3 wichtigsten Learnings', 46),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '14px' } },
-      learningCard('01', 'Lokales Ranking basiert auf Relevanz, Entfernung, Prominenz', 33),
-      learningCard('02', 'Ein vollständiges, aktuelles Google Business Profile ist die Grundlage', 67),
-      learningCard('03', 'NAP-Konsistenz und echte Bewertungen stärken die Prominenz', 100)),
+      learningCard('01', 'font-display steuert, ob Text beim Laden unsichtbar bleibt (FOIT)', 33),
+      learningCard('02', '"swap" zeigt sofort eine Fallback-Schrift statt leerem Text', 67),
+      learningCard('03', 'Die richtige Fallback-Schrift reduziert Layout-Verschiebungen (CLS)', 100)),
     footer(),
   ]);
 
@@ -253,7 +255,7 @@ async function main() {
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: '36px' } },
       bdLogoImg(C.text, 96),
       h('span', { style: { display: 'flex', fontSize: '38px', fontWeight: 800, fontFamily: 'Manrope', color: C.text, textAlign: 'center', lineHeight: '1.3' } },
-        'Ist dein Unternehmen lokal überhaupt auffindbar?'),
+        'Bremst deine Schriftart deine Website aus — oder arbeitet sie für dich?'),
       h('span', { style: { display: 'flex', fontSize: '30px', fontWeight: 600, fontFamily: 'Inter', color: C.textSoft, textAlign: 'center', lineHeight: '1.4' } },
         'Folge @benarodigital für mehr Website-Wissen, das wirkt.')),
     footer(),
