@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-08",
+  "channelId": "6a65265be2638b94d7d55993",
+  "caption": "Viele Websites zeigen beim Laden für Sekunden gar keinen Text. Grund: die eigene Schriftart. Mit font-display: swap bleibt dein Inhalt sofort lesbar, statt unsichtbar zu bleiben. Frag deine Entwickler:in, ob das bei dir gesetzt ist.\n\n#Webdesign #Performance #SEO #UserExperience #Webagentur",
+  "slides": [
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-08/slides/slide-01.png",
+      "altText": "Browser-Mockup mit komplett leerer, weißer Inhaltsfläche und einem Lade-Spinner, während eine eigene Schriftart im Hintergrund lädt"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-08/slides/slide-02.png",
+      "altText": "Zitatbox mit Definition der CSS-Eigenschaft font-display, Quellenangabe CSS Fonts Module Level 4, W3C-Spezifikation"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-08/slides/slide-03.png",
+      "altText": "Drei untereinander durch Pfeile verbundene Karten: Auslöser langsame Verbindung, Reaktion Text wird ausgeblendet, Folge Besucher verlässt die Seite"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-08/slides/slide-04.png",
+      "altText": "Zwei nebeneinander stehende Kontrastkarten: links helle Karte Was viele denken, rechts dunkle Karte Was wirklich passiert mit Browser-Standardverhalten"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-08/slides/slide-05.png",
+      "altText": "Zwei Tag-Cards zu font-display-Werten: Block mit rotem Punkt markiert als Standardverhalten, Swap mit türkisem Punkt markiert als empfohlene Lösung"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-08/slides/slide-06.png",
+      "altText": "Zwei Kontrastkarten im Vergleich: links Ohne font-display mit unsichtbarem Text, rechts dunkle Karte Mit font-display swap mit sofort lesbarem Text"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-08/slides/slide-07.png",
+      "altText": "Drei nummerierte Learning-Karten mit Fortschrittsbalken bei 33, 67 und 100 Prozent zu FOIT und font-display swap"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-08/slides/slide-08.png",
+      "altText": "Zentriertes Benaro-Digital-Logo-Monogramm über der Frage, ob die eigene Website beim Laden unsichtbar ist, mit Call-to-Action dem Account zu folgen"
+    }
+  ]
+}
