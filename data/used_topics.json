@@ -219,6 +219,12 @@
       "topic": "Lokale Google-Suche: Die 3 Faktoren hinter 'in deiner Naehe'",
       "date_used": "2026-12-04",
       "summary": "Google Business Profile Help / Google Search Central, offizielle Dokumentation zu lokalen Suchergebnissen: Lokales Ranking basiert auf drei Faktoren - Relevanz (wie gut ein Profil zur Suchanfrage passt), Entfernung (raeumliche Naehe zum Suchenden) und Prominenz (Bekanntheit, u.a. ueber Bewertungen, Erwaehnungen und Backlinks). Praktische Konsequenz fuer Unternehmen: ein vollstaendiges, aktuell gepflegtes Google Business Profile (Kategorie, Oeffnungszeiten, Fotos), konsistente NAP-Daten (Name, Adresse, Telefonnummer) ueberall im Netz und aktives Einholen echter Bewertungen staerken alle drei Faktoren gleichzeitig."
+    },
+    {
+      "category": "Performance & Ladezeit",
+      "topic": "Render-Blocking Resources: Warum der Browser erst wartet, bevor er etwas zeigt",
+      "date_used": "2026-12-09",
+      "summary": "Google web.dev Dokumentation zu 'Render-blocking resources' und dem Critical Rendering Path: Browser muessen blockierende CSS- und JavaScript-Dateien im Dokumentkopf erst herunterladen und verarbeiten, bevor sie mit dem Rendering fortfahren koennen, was den ersten sichtbaren Inhalt (First Contentful Paint) verzoegert. Praktische Konsequenz fuer Websites: kritisches CSS fuer den oberen Seitenbereich inline einbetten, nicht-kritisches JavaScript mit defer/async laden, wichtige Schriften per <link rel=\"preload\"> vorladen und unnoetige Stylesheets/Libraries konsequent entfernen."
     }
   ]
 }
