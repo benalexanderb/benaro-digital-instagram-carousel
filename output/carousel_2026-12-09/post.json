@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-09",
+  "channelId": "6a65265be2638b94d7d55993",
+  "caption": "Deine Seite lädt schnell – aber der Besucher sieht erstmal nichts. Blockierendes CSS und JavaScript verzögern den ersten sichtbaren Inhalt. So bindest du kritisches CSS, Fonts und Skripte richtig ein. Speichern nicht vergessen 📌\n\n#Webdesign #Webperformance #CoreWebVitals #Webagentur #WebsiteTipps",
+  "slides": [
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-09/slides/slide-01.png",
+      "altText": "Browser-Fenster zeigt einen leeren Ladebildschirm mit Spinner. Text: Deine Seite lädt schnell, aber der Besucher sieht erstmal nichts, weil CSS und JavaScript im Head das Rendering komplett blockieren können."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-09/slides/slide-02.png",
+      "altText": "Zitatkarte mit Quelle Google web.dev zu Render-Blocking Resources: Browser müssen blockierende Stylesheets und Skripte im Dokumentkopf erst verarbeiten, bevor das Rendering fortgesetzt wird."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-09/slides/slide-03.png",
+      "altText": "Kettenreaktion in drei Karten: Auslöser ist ein großes Stylesheet oder synchrones Script im Head, Reaktion ist die Unterbrechung des Seitenaufbaus, Folge ist ein verzögerter erster sichtbarer Inhalt."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-09/slides/slide-04.png",
+      "altText": "Gegenüberstellung zweier Karten: Was viele denken, nämlich mehr Code bedeutet mehr Funktionen, gegen was der Browser tatsächlich prüft, nämlich dass jede Datei im kritischen Pfad den ersten sichtbaren Inhalt verzögert."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-09/slides/slide-05.png",
+      "altText": "Timeline-Balken mit Analyse-, Blockier- und Sichtbar-Phase, darunter drei Hebel gegen Render-Blocking: kritisches CSS inline, JavaScript mit async oder defer, und weniger unnötiger Code."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-09/slides/slide-06.png",
+      "altText": "Drei konkrete Umsetzungstipps: Schriften per Preload vorladen, nicht-kritisches JavaScript mit defer statt blockierend einbinden, und CSS in kritisch und nicht kritisch aufteilen."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-09/slides/slide-07.png",
+      "altText": "Drei nummerierte Takeaways mit Fortschrittsbalken zu Render-Blocking Resources: Browser pausieren bei blockierendem Code, kritisches CSS gehört inline, und JavaScript nie ohne Not synchron im Head laden."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-09/slides/slide-08.png",
+      "altText": "Abschlussslide mit Benaro-Digital-Logo und der Frage, ob der Besucher gerade wartet oder schon etwas sieht, plus Aufruf, @benarodigital für mehr Website-Wissen zu folgen."
+    }
+  ]
+}

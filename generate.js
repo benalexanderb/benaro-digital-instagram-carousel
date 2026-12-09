@@ -148,92 +148,104 @@ async function main() {
 
   // === SVG VISUALS ===
 
-  // Drei Standort-Pins: zwei gut sichtbar, einer ausgegraut/unsichtbar
-  function localPinsSvg() {
-    const pin = (cx, fill, dim) => `
-      <path d="M${cx} 34 C${cx - 34} 34 ${cx - 34} 86 ${cx} 144 C${cx + 34} 86 ${cx + 34} 34 ${cx} 34 Z"
-        fill="${dim ? 'rgba(255,255,255,0.14)' : fill}" stroke="${dim ? 'rgba(255,255,255,0.22)' : fill}" stroke-width="2"/>
-      <circle cx="${cx}" cy="72" r="14" fill="${dim ? 'rgba(20,22,26,0.5)' : '#14161A'}"/>`;
-    return `<svg width="380" height="170" viewBox="0 0 380 170" xmlns="http://www.w3.org/2000/svg">
-      ${pin(60, '#00C2B8', false)}
-      ${pin(190, '#9AA0AB', true)}
-      ${pin(320, '#2952FF', false)}
+  // Blockiertes Browser-Fenster: leeres Viewport mit Lade-Indikator statt Inhalt
+  function blockedBrowserSvg() {
+    return `<svg width="380" height="280" viewBox="0 0 380 280" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="4" width="372" height="272" rx="16" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+      <rect x="4" y="4" width="372" height="46" rx="16" fill="rgba(255,255,255,0.08)"/>
+      <circle cx="30" cy="27" r="7" fill="#EF4444"/>
+      <circle cx="54" cy="27" r="7" fill="rgba(255,255,255,0.25)"/>
+      <circle cx="78" cy="27" r="7" fill="rgba(255,255,255,0.25)"/>
+      <rect x="24" y="76" width="332" height="176" rx="10" fill="rgba(255,255,255,0.03)"/>
+      <circle cx="190" cy="164" r="38" fill="none" stroke="#2952FF" stroke-width="7" stroke-dasharray="46 196" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  // Ladebalken: kurzer Analyse-Abschnitt, langer blockierter Abschnitt, kurzer sichtbarer Abschnitt
+  function timelineSvg() {
+    return `<svg width="860" height="64" viewBox="0 0 860 64" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="22" width="860" height="20" rx="10" fill="rgba(255,255,255,0.06)"/>
+      <rect x="0" y="22" width="90" height="20" rx="10" fill="#9AA0AB"/>
+      <rect x="90" y="22" width="560" height="20" fill="#EF4444"/>
+      <rect x="650" y="22" width="210" height="20" rx="10" fill="#00C2B8"/>
     </svg>`;
   }
 
   // === SLIDE 1: HOOK ===
   const slide1 = slideBase([
-    badge('WUSSTEST DU?'),
-    headline('Dein Unternehmen ist bei Google — aber in der lokalen Suche unsichtbar?', 42),
-    subline('Lokale Suchergebnisse folgen eigenen Regeln, getrennt von der normalen Google-Suche.'),
+    badge('EXPERIMENT'),
+    headline('Deine Seite lädt schnell — aber der Besucher sieht erstmal: nichts.', 42),
+    subline('Bevor der erste Pixel erscheint, lässt der Browser oft genau zwei Dinge warten.'),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '24px', alignItems: 'center' } },
-      svgImg(localPinsSvg(), 380, 170),
-      tagCard('DIESELBE BRANCHE', 'Drei Anbieter, dieselbe Suchanfrage — nur einer bleibt für Suchende unsichtbar.')),
-    keyLearning('Lokale Sichtbarkeit ist kein Zufall — sie folgt einem festen System.', true),
+      svgImg(blockedBrowserSvg(), 380, 280),
+      tagCard('DER GRUND', 'CSS und JavaScript im <head> können das Rendering komplett blockieren.')),
+    keyLearning('Ein leerer Bildschirm ist selten ein Ladeproblem — meistens ein Blockier-Problem.', true),
     footer(),
   ]);
 
   // === SLIDE 2: KONTEXT MIT QUELLE ===
   const slide2 = slideBase([
-    badge('LOKALE SEO'),
-    headline('Lokale Suche ist ein eigenes System', 44),
-    subline('Google wertet „Steuerberater Köln" anders aus als eine normale Websuche.'),
+    badge('RENDER-BLOCKING'),
+    headline('Nicht jede Zeile Code darf den ersten Blick aufhalten', 42),
+    subline('Browser pausieren den Seitenaufbau, bis bestimmte Dateien verarbeitet sind.'),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center' } },
-      quoteBox('Lokale Suchergebnisse basieren im Kern auf drei Faktoren: Relevanz, Entfernung und Prominenz.', 'GOOGLE BUSINESS PROFILE HELP · LOCAL SEARCH RANKING')),
+      quoteBox('Browser müssen blockierende Stylesheets und Skripte im Dokumentkopf erst herunterladen und verarbeiten, bevor sie mit dem Rendering fortfahren können.', 'GOOGLE WEB.DEV · RENDER-BLOCKING RESOURCES')),
     footer(),
   ]);
 
   // === SLIDE 3: DIE FOLGE (KETTENREAKTION) ===
   const slide3 = slideBase([
     badge('DIE FOLGE'),
-    headline('Ohne Profil zählst du bei keinem der drei Faktoren', 38),
-    subline('Vom fehlenden Eintrag bis zur verlorenen Anfrage — in drei Schritten.'),
+    headline('Vom blockierenden Code zur leeren Seite', 42),
+    subline('Eine kleine Ursache reicht, um den ersten Eindruck zu verzögern.'),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '6px' } },
-      tagCard('AUSLÖSER', 'Google Business Profile fehlt oder ist unvollständig gepflegt'),
+      tagCard('AUSLÖSER', 'Grosses Stylesheet oder synchrones Script im <head>'),
       arrowConnector(),
-      tagCard('REAKTION', 'Google kann Relevanz und Angebot nicht zuverlässig zuordnen'),
+      tagCard('REAKTION', 'Browser unterbricht den Seitenaufbau, bis beides verarbeitet ist'),
       arrowConnector(),
-      tagCard('FOLGE', 'Sichtbarkeit sinkt, die Konkurrenz erscheint zuerst')),
+      tagCard('FOLGE', 'Erster sichtbarer Inhalt (First Contentful Paint) verzögert sich')),
     footer(),
   ]);
 
   // === SLIDE 4: DER WENDEPUNKT (ERWARTUNG VS. REALITÄT) ===
   const slide4 = slideBase([
     badge('DER WENDEPUNKT'),
-    headline('3 Faktoren entscheiden — nicht das Alter deines Eintrags', 38),
+    headline('Mehr Funktionen heisst nicht automatisch: schnellerer erster Eindruck', 36),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '14px' } },
       h('div', { style: { display: 'flex', gap: '14px' } },
         h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '20px', padding: '26px', gap: '12px' } },
           h('span', { style: { display: 'flex', fontSize: '21px', fontWeight: 700, fontFamily: 'Manrope', letterSpacing: '2px', color: C.textMuted } }, 'WAS VIELE DENKEN'),
           h('div', { style: { display: 'flex', width: '100%', height: '4px', backgroundColor: C.cardBorder, borderRadius: '2px' } }),
-          h('span', { style: { display: 'flex', fontSize: '24px', fontWeight: 600, fontFamily: 'Inter', color: C.textSoft, lineHeight: '1.4' } }, 'Wer zuerst da war, wird auch zuerst gefunden')),
+          h('span', { style: { display: 'flex', fontSize: '24px', fontWeight: 600, fontFamily: 'Inter', color: C.textSoft, lineHeight: '1.4' } }, 'Mehr Code bedeutet mehr Funktionen — das macht die Seite nur besser')),
         h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', backgroundColor: C.text, borderRadius: '20px', padding: '26px', gap: '12px' } },
-          h('span', { style: { display: 'flex', fontSize: '21px', fontWeight: 700, fontFamily: 'Manrope', letterSpacing: '2px', color: 'rgba(20,22,26,0.5)' } }, 'WAS GOOGLE PRÜFT'),
+          h('span', { style: { display: 'flex', fontSize: '21px', fontWeight: 700, fontFamily: 'Manrope', letterSpacing: '2px', color: 'rgba(20,22,26,0.5)' } }, 'WAS DER BROWSER PRÜFT'),
           h('div', { style: { display: 'flex', width: '100%', height: '4px', backgroundColor: 'rgba(20,22,26,0.15)', borderRadius: '2px' } }),
-          h('span', { style: { display: 'flex', fontSize: '24px', fontWeight: 600, fontFamily: 'Inter', color: '#14161A', lineHeight: '1.4' } }, 'Relevanz, Entfernung und Prominenz — unabhängig vom Alter des Eintrags')))),
-    keyLearning('Quelle: Google Business Profile Help, offizielle Dokumentation zu lokalen Ranking-Faktoren.', false),
+          h('span', { style: { display: 'flex', fontSize: '24px', fontWeight: 600, fontFamily: 'Inter', color: '#14161A', lineHeight: '1.4' } }, 'Jede Datei im kritischen Pfad verzögert den ersten sichtbaren Inhalt — unabhängig vom Funktionsumfang')))),
+    keyLearning('Quelle: Google web.dev — Critical Rendering Path / Render-blocking resources.', false),
     footer(),
   ]);
 
-  // === SLIDE 5: DIE 3 FAKTOREN IM DETAIL ===
+  // === SLIDE 5: DIE 3 HEBEL IM DETAIL ===
   const slide5 = slideBase([
-    badge('DIE 3 FAKTOREN'),
-    headline('Relevanz, Entfernung, Prominenz', 42),
-    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '14px' } },
-      tagCard('RELEVANZ', 'Wie gut dein Profil zur konkreten Suchanfrage passt'),
-      tagCard('ENTFERNUNG', 'Räumliche Nähe zwischen Suchenden und Standort'),
-      tagCard('PROMINENZ', 'Bekanntheit, u.a. durch Bewertungen, Erwähnungen und Backlinks')),
+    badge('3 HEBEL DAGEGEN'),
+    headline('Kritisches CSS, Async-JS, weniger Ballast', 40),
+    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '24px', alignItems: 'center' } },
+      svgImg(timelineSvg(), 860, 64),
+      h('div', { style: { display: 'flex', flexDirection: 'column', gap: '14px', width: '100%' } },
+        tagCard('KRITISCHES CSS INLINE', 'Nur das Styling für den ersten sichtbaren Bereich direkt einbetten'),
+        tagCard('JS ASYNC ODER DEFER', 'Skripte, die nicht sofort gebraucht werden, nicht blockierend laden'),
+        tagCard('WENIGER IST MEHR', 'Unnötige Stylesheets und Libraries konsequent entfernen'))),
     footer(),
   ]);
 
   // === SLIDE 6: KONKRET ===
   const slide6 = slideBase([
     badge('KONKRET'),
-    headline('So stärkst du alle drei Faktoren', 40),
+    headline('So setzt du es technisch um', 42),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '14px' } },
-      tagCard('VOLLSTÄNDIGKEIT', 'Kategorie, Öffnungszeiten und Fotos aktuell halten'),
-      tagCard('NAP-KONSISTENZ', 'Name, Adresse, Telefonnummer überall identisch angeben'),
-      tagCard('ECHTE BEWERTUNGEN', 'Aktiv um Bewertungen bitten und auf sie antworten')),
+      tagCard('PRELOAD FÜR SCHRIFTEN', 'Wichtige Fonts per <link rel="preload"> vorladen, statt Text blockieren zu lassen'),
+      tagCard('DEFER STATT BLOCKIEREND', 'Nicht-kritisches JavaScript mit defer oder async einbinden'),
+      tagCard('CSS AUFTEILEN', 'Nur das Nötigste für den oberen Bereich synchron laden, der Rest folgt später')),
     footer(),
   ]);
 
@@ -242,9 +254,9 @@ async function main() {
     badge('DEINE TAKEAWAYS'),
     headline('Die 3 wichtigsten Learnings', 46),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '14px' } },
-      learningCard('01', 'Lokales Ranking basiert auf Relevanz, Entfernung, Prominenz', 33),
-      learningCard('02', 'Ein vollständiges, aktuelles Google Business Profile ist die Grundlage', 67),
-      learningCard('03', 'NAP-Konsistenz und echte Bewertungen stärken die Prominenz', 100)),
+      learningCard('01', 'Browser pausieren das Rendering, bis blockierendes CSS/JS verarbeitet ist', 33),
+      learningCard('02', 'Kritisches CSS inline, der Rest aufgeteilt — das verkürzt den sichtbaren Start', 67),
+      learningCard('03', 'JavaScript ohne Not nie synchron im <head> laden', 100)),
     footer(),
   ]);
 
@@ -253,7 +265,7 @@ async function main() {
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: '36px' } },
       bdLogoImg(C.text, 96),
       h('span', { style: { display: 'flex', fontSize: '38px', fontWeight: 800, fontFamily: 'Manrope', color: C.text, textAlign: 'center', lineHeight: '1.3' } },
-        'Ist dein Unternehmen lokal überhaupt auffindbar?'),
+        'Wartet dein Besucher gerade — oder sieht er schon etwas?'),
       h('span', { style: { display: 'flex', fontSize: '30px', fontWeight: 600, fontFamily: 'Inter', color: C.textSoft, textAlign: 'center', lineHeight: '1.4' } },
         'Folge @benarodigital für mehr Website-Wissen, das wirkt.')),
     footer(),
