@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-10",
+  "channelId": "6a65265be2638b94d7d55993",
+  "caption": "Deine Seite lädt fertig – trotzdem bleibt der Bildschirm leer. Oft blockieren CSS- und JavaScript-Dateien im Head das Rendern, bis sie komplett verarbeitet sind. Mit defer, async und kritischem CSS zeigt der Browser den Inhalt spürbar früher.\n\nFolge @benarodigital für mehr Website-Wissen, das wirkt.\n\n#Webperformance #Webentwicklung #Webagentur #WebsiteTipps #CoreWebVitals",
+  "slides": [
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-10/slides/slide-01.png",
+      "altText": "Dunkles Browserfenster mit leerem Inhaltsbereich und grauen Platzhalter-Zeilen, dazu die Badge 'Wusstest du?' und die Hook-Frage, warum der Bildschirm trotz geladener Seite leer bleibt."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-10/slides/slide-02.png",
+      "altText": "Zitatkarte mit der Aussage, dass der Browser erst HTML, CSS und synchrones JavaScript im Kopfbereich verarbeiten muss, bevor er etwas anzeigt, Quelle: web.dev Critical Rendering Path."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-10/slides/slide-03.png",
+      "altText": "Ursache-Wirkungs-Kette mit Pfeilen: Synchrones CSS und JavaScript im Head fuehren dazu, dass der Browser das Rendern unterbricht und der erste sichtbare Inhalt sich verzoegert."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-10/slides/slide-04.png",
+      "altText": "Kontrastkarten: Links die verbreitete Annahme, alles im Head zu laden sei sicherer, rechts die tatsaechliche Anforderung des Browsers, nur das Noetigste blockierend zu laden."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-10/slides/slide-05.png",
+      "altText": "Zeitstrahl-Grafik mit blockierendem roten Abschnitt vor dem Marker fuer den ersten Render, darunter drei Infokarten zu den Techniken defer, async und Critical CSS."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-10/slides/slide-06.png",
+      "altText": "Drei konkrete Handlungskarten: Skripte mit defer einbinden, kritisches CSS inline schreiben, uebriges CSS asynchron per preload nachladen."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-10/slides/slide-07.png",
+      "altText": "Drei nummerierte Takeaway-Karten mit Fortschrittsbalken zu den wichtigsten Lernpunkten des Carousels ueber render-blockierende Ressourcen."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-10/slides/slide-08.png",
+      "altText": "Abschluss-Slide mit Benaro-Digital-Logo, der Frage ob die eigene Seite laedt oder nur wartet, und dem Aufruf, @benarodigital zu folgen."
+    }
+  ]
+}
