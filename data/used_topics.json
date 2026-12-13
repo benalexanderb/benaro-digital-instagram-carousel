@@ -225,6 +225,12 @@
       "topic": "Render-Blocking Resources: Warum der Bildschirm trotz geladener Seite leer bleibt",
       "date_used": "2026-12-10",
       "summary": "Google web.dev Dokumentation zum Critical Rendering Path und dem Lighthouse-Audit \"Eliminate render-blocking resources\": Synchrones CSS und JavaScript im <head> blockieren das erste Rendering, bis sie vollstaendig geladen und verarbeitet sind. Praktische Hebel: Scripts mit defer oder async einbinden, kritisches CSS inline schreiben, restliches CSS asynchron nachladen."
+    },
+    {
+      "category": "Conversion & CRO",
+      "topic": "Preisanker: Warum eine durchgestrichene Zahl den Kauf wahrscheinlicher macht",
+      "date_used": "2026-12-13",
+      "summary": "Ankereffekt (Amos Tversky & Daniel Kahneman, 'Judgment under Uncertainty: Heuristics and Biases', Science, 1974): Menschen bewerten eine Zahl nicht absolut, sondern relativ zum ersten gesehenen Bezugspunkt (Anker) - unabhaengig davon, ob dieser Anker inhaltlich relevant ist. Auf Preisseiten wirkt ein Preis dadurch nur im Vergleich zu einem zuvor gezeigten Referenzwert (z.B. Streichpreis, Jahres- statt Monatspreis) guenstig oder teuer; erscheint der Anker nach dem Preis statt davor, verpufft der Effekt weitgehend. Ergaenzt durch die reale Rechtslage in Deutschland: Seit der Novelle der Preisangabenverordnung (PAngV) zum 28.05.2022, Umsetzung der EU-Omnibus-Richtlinie (EU) 2019/2161, muss ein als Streichpreis beworbener Referenzpreis nach § 11 PAngV der niedrigste Gesamtpreis der letzten 30 Tage sein - kein beliebiger, frei gewaehlter alter Preis."
     }
   ]
 }
