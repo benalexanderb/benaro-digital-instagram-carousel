@@ -97,7 +97,7 @@ async function main() {
     );
   }
 
-  function footer(active = false) {
+  function footer() {
     return h('div', { style: { display: 'flex', alignItems: 'center', gap: '12px', marginTop: '28px' } },
       bdLogoImg('rgba(255,255,255,0.55)', 34),
       h('span', { style: { display: 'flex', fontSize: '24px', fontFamily: 'Inter', fontWeight: 500, color: C.textMuted } }, '@benarodigital'),
@@ -143,35 +143,39 @@ async function main() {
 
   // Slide 1 — Hook
   const slide1 = slideRoot(
-    badge('PSYCHOLOGIE', C.text, C.cardBg),
-    headline('Eine durchgestrichene Zahl verändert deinen Preis'),
-    subline('Nicht der Rabatt entscheidet — sondern was Besucher zuerst sehen.'),
+    badge('VERTRAUEN', C.text, C.cardBg),
+    headline('"Toller Service!" überzeugt niemanden mehr'),
+    subline('Vage Lobeshymnen wirken beim Scrollen austauschbar — und werden einfach überlesen.'),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' } },
       h('div', {
         style: {
-          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '20px',
-          width: '100%', minHeight: '620px',
+          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '26px',
+          width: '100%', minHeight: '620px', padding: '50px',
           borderRadius: '28px', border: `1px solid ${C.cardBorder}`, backgroundColor: 'rgba(255,255,255,0.03)',
         }
       },
-        h('span', { style: { display: 'flex', fontSize: '44px', fontFamily: 'Manrope', fontWeight: 700, color: C.textMuted, textDecoration: 'line-through' } }, '199 €'),
-        h('span', { style: { display: 'flex', fontSize: '110px', fontFamily: 'Manrope', fontWeight: 800, color: C.accent2 } }, '149 €'),
-        h('div', { style: { display: 'flex', padding: '14px 28px', borderRadius: '12px', backgroundColor: 'rgba(0,194,184,0.14)' } },
-          h('span', { style: { display: 'flex', fontSize: '24px', fontFamily: 'Inter', fontWeight: 600, color: C.accent2 } }, 'gefühlt günstig'),
+        h('span', {
+          style: {
+            display: 'flex', fontSize: '40px', fontFamily: 'Manrope', fontWeight: 700, color: C.textMuted,
+            textDecoration: 'line-through', textAlign: 'center', lineHeight: '1.3',
+          }
+        }, '„Mega Team, top Ergebnis!“'),
+        h('div', { style: { display: 'flex', padding: '14px 28px', borderRadius: '12px', backgroundColor: 'rgba(239,68,68,0.12)' } },
+          h('span', { style: { display: 'flex', fontSize: '24px', fontFamily: 'Inter', fontWeight: 600, color: C.red } }, 'nicht nachprüfbar'),
         ),
       ),
     ),
     footer(),
   );
 
-  // Slide 2 — Der Effekt
+  // Slide 2 — Die Forschung
   const slide2 = slideRoot(
-    badge('DER EFFEKT', C.accent2, 'rgba(0,194,184,0.12)'),
-    headline('Die erste Zahl wird zum Maßstab', 56),
-    subline('Ankereffekt (Tversky & Kahneman, 1974): Der erste Bezugspunkt prägt jede folgende Einschätzung.'),
+    badge('DIE FORSCHUNG', C.accent2, 'rgba(0,194,184,0.12)'),
+    headline('Nur konkrete Argumente überzeugen nachhaltig', 54),
+    subline('Elaboration Likelihood Model (Petty & Cacioppo, 1986): Starke, spezifische Argumente wirken stärker als vage.'),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'row', alignItems: 'center', gap: '18px' } },
-      card('OHNE ANKER', '"149 €" steht allein im Raum — teuer oder günstig lässt sich kaum einschätzen.', C.textMuted, 560),
-      card('MIT ANKER', '"199 € 149 €" liefert sofort einen Vergleich — der Preis wirkt kleiner.', C.accent2, 560),
+      card('VAGE AUSSAGE', '„Mega Team, würde ich immer wieder buchen“ — nicht prüfbar, wird beim Scrollen überlesen.', C.textMuted, 580),
+      card('KONKRETE AUSSAGE', '„Nach dem neuen Kontaktformular kamen spürbar mehr Anfragen rein“ — nachvollziehbar und einordenbar.', C.accent2, 580),
     ),
     footer(),
   );
@@ -179,83 +183,65 @@ async function main() {
   // Slide 3 — Das Problem
   const slide3 = slideRoot(
     badge('DAS PROBLEM', C.text, 'rgba(239,68,68,0.12)'),
-    headline('Ohne Anker bewertet niemand objektiv', 54),
-    subline('Das Gehirn braucht einen Vergleichswert — sonst fehlt der Maßstab komplett.'),
-    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center' } },
-      h('div', {
-        style: {
-          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '20px',
-          width: '100%', minHeight: '560px', padding: '40px',
-          borderRadius: '22px', border: `2px dashed ${C.red}`, backgroundColor: 'rgba(239,68,68,0.08)',
-        }
-      },
-        h('span', { style: { display: 'flex', fontSize: '94px', fontFamily: 'Manrope', fontWeight: 800, color: C.text } }, '149 €'),
-        h('span', { style: { display: 'flex', fontSize: '27px', fontFamily: 'Inter', fontWeight: 600, color: C.red } }, 'teuer? günstig? — unklar'),
+    headline('Vage Aussagen bleiben einfach unbemerkt', 54),
+    subline('Ohne Namen, Kontext oder nachvollziehbares Ergebnis wirkt jedes Lob austauschbar.'),
+    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '18px' } },
+      h('div', { style: { display: 'flex', alignItems: 'center', gap: '16px', padding: '22px 30px', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '16px' } },
+        h('span', { style: { display: 'flex', fontSize: '30px', fontFamily: 'Inter', fontWeight: 500, color: 'rgba(255,255,255,0.35)', textDecoration: 'line-through' } }, '„Top Qualität!“'),
+      ),
+      h('div', { style: { display: 'flex', alignItems: 'center', gap: '16px', padding: '22px 30px', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '16px' } },
+        h('span', { style: { display: 'flex', fontSize: '30px', fontFamily: 'Inter', fontWeight: 500, color: 'rgba(255,255,255,0.35)', textDecoration: 'line-through' } }, '„Sehr empfehlenswert!“'),
+      ),
+      h('div', { style: { display: 'flex', alignItems: 'center', gap: '16px', padding: '22px 30px', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '16px' } },
+        h('span', { style: { display: 'flex', fontSize: '30px', fontFamily: 'Inter', fontWeight: 500, color: 'rgba(255,255,255,0.35)', textDecoration: 'line-through' } }, '„Rundum zufrieden!“'),
       ),
     ),
-    keyLearning('Jeder Preis ohne Bezugspunkt wird isoliert und damit unsicher bewertet.', true),
+    keyLearning('Je allgemeiner ein Testimonial formuliert ist, desto schneller wird es weitergescrollt.', true),
     footer(),
   );
 
   // Slide 4 — Erwartung vs. Realität
   const slide4 = slideRoot(
     badge('ERWARTUNG VS. REALITÄT', C.text, C.cardBg),
-    headline('Zählt nur der tatsächliche Wert?', 56),
+    headline('Reicht ein guter Sternedurchschnitt als Beweis?', 52),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'row', alignItems: 'center', gap: '18px' } },
-      card('ERWARTUNG', 'Kund:innen bewerten Preise rein objektiv nach dem Wert des Angebots.', C.textMuted, 600),
-      card('REALITÄT', 'Der zuerst gesehene Bezugspunkt prägt die Wahrnehmung — unabhängig vom tatsächlichen Wert.', C.accent2, 600),
+      card('ERWARTUNG', 'Jedes positive Zitat wirkt automatisch überzeugend — egal wie konkret es formuliert ist.', C.textMuted, 600),
+      card('REALITÄT', 'Nur eine Aussage, die sich gedanklich durchdenken und einordnen lässt, verändert die Wahrnehmung nachhaltig.', C.accent2, 600),
     ),
-    keyLearning('Tversky & Kahneman: Menschen urteilen relativ zu einem Anker, nicht absolut.'),
+    keyLearning('Petty & Cacioppo: Unter hoher gedanklicher Beteiligung überzeugen starke, konkrete Argumente — schwache fallen durch.'),
     footer(),
   );
 
-  // Slide 5 — Das Prinzip
+  // Slide 5 — Die Lösung
   const slide5 = slideRoot(
-    badge('DAS PRINZIP', C.accent2, 'rgba(0,194,184,0.12)'),
-    headline('Der Anker steht immer vor dem Preis', 56),
-    subline('Reihenfolge entscheidet — der Vergleichswert muss zuerst erscheinen.'),
-    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '22px' } },
-      h('div', {
-        style: {
-          display: 'flex', flex: '1', alignItems: 'center', justifyContent: 'center', padding: '30px', minHeight: '220px',
-          borderRadius: '20px', border: `1px solid ${C.cardBorder}`, backgroundColor: 'rgba(255,255,255,0.03)',
-        }
-      }, h('span', { style: { display: 'flex', fontSize: '30px', fontFamily: 'Manrope', fontWeight: 700, color: C.textSoft, letterSpacing: '1px', textAlign: 'center' } }, 'ANKER (Listenpreis, Jahrespreis, UVP)')),
-      h('div', { style: { display: 'flex', justifyContent: 'center' } },
-        h('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'center' } },
-          h('div', { style: { display: 'flex', width: '5px', height: '32px', backgroundColor: C.accent2 } }),
-          h('div', { style: { display: 'flex', width: '0px', height: '0px', borderLeft: '13px solid transparent', borderRight: '13px solid transparent', borderTop: `15px solid ${C.accent2}` } }),
-        ),
-      ),
-      h('div', {
-        style: {
-          display: 'flex', flex: '1', alignItems: 'center', justifyContent: 'center', padding: '34px', minHeight: '220px',
-          borderRadius: '20px', border: `1px solid ${C.accent2}`, backgroundColor: 'rgba(0,194,184,0.08)',
-        }
-      }, h('span', { style: { display: 'flex', fontSize: '32px', fontFamily: 'Manrope', fontWeight: 800, color: C.text, letterSpacing: '1px', textAlign: 'center' } }, 'WAHRGENOMMENER WERT DES ANGEBOTS')),
+    badge('DIE LÖSUNG', C.accent2, 'rgba(0,194,184,0.12)'),
+    headline('Die Case Study schlägt das Testimonial', 54),
+    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'row', alignItems: 'center', gap: '18px' } },
+      card('TESTIMONIAL', 'Ein Satz, kein Name, kein Kontext — wirkt wie Eigenlob in anderen Worten.', C.textMuted, 580),
+      card('CASE STUDY', 'Ausgangslage, Maßnahme und nachvollziehbares Ergebnis — mit echtem Namen und echter Situation.', C.accent2, 580),
     ),
-    keyLearning('Zeigst du den Anker erst nach dem Preis, verpufft der Effekt fast vollständig.'),
+    keyLearning('Eine Case Study gibt dem Gehirn etwas zum Durchdenken — ein Testimonial nicht.'),
     footer(),
   );
 
   // Slide 6 — So setzt du es um
   const slide6 = slideRoot(
     badge('SO SETZT DU ES UM', C.text, C.cardBg),
-    headline('In 3 Schritten zum fairen Preisanker', 54),
+    headline('In 3 Schritten zur überzeugenden Case Study', 50),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '18px' } },
-      numberedCard('01', 'Echten Vergleichswert zeigen: Listenpreis, Jahres- statt Monatspreis', C.accent2),
-      numberedCard('02', 'Anker immer vor dem eigentlichen Preis platzieren', C.accent2),
-      numberedCard('03', 'Nur reale, belegbare Anker verwenden — keine erfundenen Mondpreise', C.accent2),
+      numberedCard('01', 'Echten Namen und echte Branche nennen statt anonymes Zitat', C.accent2),
+      numberedCard('02', 'Konkrete Ausgangslage und Maßnahme beschreiben, nicht nur das Ergebnis', C.accent2),
+      numberedCard('03', 'Nur reale, belegbare Ergebnisse zeigen — keine erfundenen Zahlen', C.accent2),
     ),
-    keyLearning('In Deutschland muss ein Streichpreis laut § 11 PAngV der niedrigste Preis der letzten 30 Tage sein.', true),
+    keyLearning('Ohne nachprüfbare Details bleibt auch die schönste Case Study nur ein weiteres Testimonial.', true),
     footer(),
   );
 
   // Slide 7 — Takeaways
   const learnings = [
-    { num: '01', text: 'Preise wirken nie absolut, nur relativ zum ersten Bezugspunkt.' },
-    { num: '02', text: 'Der Anker muss vor dem Preis erscheinen, nicht danach.' },
-    { num: '03', text: 'Nur echte Anker schaffen Vertrauen — erfundene zerstören es.' },
+    { num: '01', text: 'Vage Lobeshymnen wirken austauschbar und werden überlesen.' },
+    { num: '02', text: 'Konkrete, nachvollziehbare Aussagen überzeugen nachhaltiger.' },
+    { num: '03', text: 'Eine Case Study mit Namen, Kontext und echtem Ergebnis schlägt jedes Testimonial.' },
   ];
   const slide7 = slideRoot(
     badge('DIE TAKEAWAYS', C.text, C.cardBg),
@@ -282,10 +268,10 @@ async function main() {
       bdLogoImg(C.text, 96),
       h('span', {
         style: {
-          display: 'flex', fontSize: '48px', fontFamily: 'Manrope', fontWeight: 800, color: C.text,
-          lineHeight: '1.2', letterSpacing: '-1px', textAlign: 'center',
+          display: 'flex', fontSize: '46px', fontFamily: 'Manrope', fontWeight: 800, color: C.text,
+          lineHeight: '1.22', letterSpacing: '-1px', textAlign: 'center',
         }
-      }, 'Welchen Anker zeigt deine Preisseite gerade?'),
+      }, 'Erzählt deine Website schon echte Geschichten statt leerer Lobeshymnen?'),
       h('span', {
         style: {
           display: 'flex', fontSize: '30px', fontFamily: 'Inter', fontWeight: 500, color: C.textSoft,

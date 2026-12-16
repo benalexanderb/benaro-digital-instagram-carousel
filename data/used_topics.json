@@ -231,6 +231,12 @@
       "topic": "Preisanker: Warum eine durchgestrichene Zahl den Kauf wahrscheinlicher macht",
       "date_used": "2026-12-13",
       "summary": "Ankereffekt (Amos Tversky & Daniel Kahneman, 'Judgment under Uncertainty: Heuristics and Biases', Science, 1974): Menschen bewerten eine Zahl nicht absolut, sondern relativ zum ersten gesehenen Bezugspunkt (Anker) - unabhaengig davon, ob dieser Anker inhaltlich relevant ist. Auf Preisseiten wirkt ein Preis dadurch nur im Vergleich zu einem zuvor gezeigten Referenzwert (z.B. Streichpreis, Jahres- statt Monatspreis) guenstig oder teuer; erscheint der Anker nach dem Preis statt davor, verpufft der Effekt weitgehend. Ergaenzt durch die reale Rechtslage in Deutschland: Seit der Novelle der Preisangabenverordnung (PAngV) zum 28.05.2022, Umsetzung der EU-Omnibus-Richtlinie (EU) 2019/2161, muss ein als Streichpreis beworbener Referenzpreis nach § 11 PAngV der niedrigste Gesamtpreis der letzten 30 Tage sein - kein beliebiger, frei gewaehlter alter Preis."
+    },
+    {
+      "category": "Trust & Social Proof",
+      "topic": "Case Study statt Testimonial: Warum konkrete Argumente nachhaltiger ueberzeugen",
+      "date_used": "2026-12-16",
+      "summary": "Elaboration Likelihood Model (Richard E. Petty & John T. Cacioppo, 'Communication and Persuasion: Central and Peripheral Routes to Attitude Change', 1986): Unter hoher gedanklicher Beteiligung ueberzeugen starke, konkrete Argumente nachhaltiger als vage, generische Aussagen, die lediglich peripher verarbeitet werden. Praktische Konsequenz fuer Websites: eine Case Study mit echtem Namen, nachvollziehbarer Ausgangslage, Massnahme und realem Ergebnis schafft mehr Vertrauen als ein anonymes, austauschbares Testimonial."
     }
   ]
 }
