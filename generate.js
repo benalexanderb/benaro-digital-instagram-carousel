@@ -143,9 +143,9 @@ async function main() {
 
   // Slide 1 — Hook
   const slide1 = slideRoot(
-    badge('VERTRAUEN', C.text, C.cardBg),
-    headline('"Toller Service!" überzeugt niemanden mehr'),
-    subline('Vage Lobeshymnen wirken beim Scrollen austauschbar — und werden einfach überlesen.'),
+    badge('ACHTUNG', C.text, 'rgba(239,68,68,0.12)'),
+    headline('Deine Fachbegriffe versteht kaum ein Besucher'),
+    subline('Was für dich im Büro selbstverständlich klingt, ist für die meisten Website-Besucher nur verwirrend.'),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' } },
       h('div', {
         style: {
@@ -156,26 +156,26 @@ async function main() {
       },
         h('span', {
           style: {
-            display: 'flex', fontSize: '40px', fontFamily: 'Manrope', fontWeight: 700, color: C.textMuted,
+            display: 'flex', fontSize: '38px', fontFamily: 'Manrope', fontWeight: 700, color: C.textMuted,
             textDecoration: 'line-through', textAlign: 'center', lineHeight: '1.3',
           }
-        }, '„Mega Team, top Ergebnis!“'),
+        }, '„Conversion-optimierter Funnel“'),
         h('div', { style: { display: 'flex', padding: '14px 28px', borderRadius: '12px', backgroundColor: 'rgba(239,68,68,0.12)' } },
-          h('span', { style: { display: 'flex', fontSize: '24px', fontFamily: 'Inter', fontWeight: 600, color: C.red } }, 'nicht nachprüfbar'),
+          h('span', { style: { display: 'flex', fontSize: '24px', fontFamily: 'Inter', fontWeight: 600, color: C.red } }, 'von Besuchern nicht verstanden'),
         ),
       ),
     ),
     footer(),
   );
 
-  // Slide 2 — Die Forschung
+  // Slide 2 — Der Curse of Knowledge
   const slide2 = slideRoot(
-    badge('DIE FORSCHUNG', C.accent2, 'rgba(0,194,184,0.12)'),
-    headline('Nur konkrete Argumente überzeugen nachhaltig', 54),
-    subline('Elaboration Likelihood Model (Petty & Cacioppo, 1986): Starke, spezifische Argumente wirken stärker als vage.'),
+    badge('DER CURSE OF KNOWLEDGE', C.accent2, 'rgba(0,194,184,0.12)'),
+    headline('Wer Bescheid weiß, vergisst wie es ist, es nicht zu wissen', 48),
+    subline('Curse of Knowledge (Camerer, Loewenstein & Weber, 1989; bekannt aus „Made to Stick“, Chip & Dan Heath, 2007): Sobald man etwas versteht, kann man sich kaum noch vorstellen, es nicht zu verstehen.'),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'row', alignItems: 'center', gap: '18px' } },
-      card('VAGE AUSSAGE', '„Mega Team, würde ich immer wieder buchen“ — nicht prüfbar, wird beim Scrollen überlesen.', C.textMuted, 580),
-      card('KONKRETE AUSSAGE', '„Nach dem neuen Kontaktformular kamen spürbar mehr Anfragen rein“ — nachvollziehbar und einordenbar.', C.accent2, 580),
+      card('EXPERTE:IN', 'Liest „Conversion-Funnel“ und versteht sofort, was gemeint ist.', C.textMuted, 580),
+      card('BESUCHER:IN', 'Liest denselben Begriff und hat keine Ahnung, wofür er steht.', C.accent2, 580),
     ),
     footer(),
   );
@@ -183,65 +183,65 @@ async function main() {
   // Slide 3 — Das Problem
   const slide3 = slideRoot(
     badge('DAS PROBLEM', C.text, 'rgba(239,68,68,0.12)'),
-    headline('Vage Aussagen bleiben einfach unbemerkt', 54),
-    subline('Ohne Namen, Kontext oder nachvollziehbares Ergebnis wirkt jedes Lob austauschbar.'),
+    headline('Fachbegriffe bremsen die Entscheidung', 54),
+    subline('Jeder unbekannte Begriff ist eine kleine Denkpause, die vom eigentlichen Angebot ablenkt.'),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '18px' } },
       h('div', { style: { display: 'flex', alignItems: 'center', gap: '16px', padding: '22px 30px', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '16px' } },
-        h('span', { style: { display: 'flex', fontSize: '30px', fontFamily: 'Inter', fontWeight: 500, color: 'rgba(255,255,255,0.35)', textDecoration: 'line-through' } }, '„Top Qualität!“'),
+        h('span', { style: { display: 'flex', fontSize: '30px', fontFamily: 'Inter', fontWeight: 500, color: 'rgba(255,255,255,0.35)', textDecoration: 'line-through' } }, '„Above-the-Fold-Optimierung“'),
       ),
       h('div', { style: { display: 'flex', alignItems: 'center', gap: '16px', padding: '22px 30px', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '16px' } },
-        h('span', { style: { display: 'flex', fontSize: '30px', fontFamily: 'Inter', fontWeight: 500, color: 'rgba(255,255,255,0.35)', textDecoration: 'line-through' } }, '„Sehr empfehlenswert!“'),
+        h('span', { style: { display: 'flex', fontSize: '30px', fontFamily: 'Inter', fontWeight: 500, color: 'rgba(255,255,255,0.35)', textDecoration: 'line-through' } }, '„USP-getriebene Value Proposition“'),
       ),
       h('div', { style: { display: 'flex', alignItems: 'center', gap: '16px', padding: '22px 30px', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '16px' } },
-        h('span', { style: { display: 'flex', fontSize: '30px', fontFamily: 'Inter', fontWeight: 500, color: 'rgba(255,255,255,0.35)', textDecoration: 'line-through' } }, '„Rundum zufrieden!“'),
+        h('span', { style: { display: 'flex', fontSize: '30px', fontFamily: 'Inter', fontWeight: 500, color: 'rgba(255,255,255,0.35)', textDecoration: 'line-through' } }, '„Lead-Funnel mit hoher Conversion-Rate“'),
       ),
     ),
-    keyLearning('Je allgemeiner ein Testimonial formuliert ist, desto schneller wird es weitergescrollt.', true),
+    keyLearning('Jeder unbekannte Fachbegriff erhöht die kognitive Last und verlangsamt die Entscheidung.', true),
     footer(),
   );
 
   // Slide 4 — Erwartung vs. Realität
   const slide4 = slideRoot(
     badge('ERWARTUNG VS. REALITÄT', C.text, C.cardBg),
-    headline('Reicht ein guter Sternedurchschnitt als Beweis?', 52),
+    headline('Wirkt Fachsprache wirklich kompetenter?', 52),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'row', alignItems: 'center', gap: '18px' } },
-      card('ERWARTUNG', 'Jedes positive Zitat wirkt automatisch überzeugend — egal wie konkret es formuliert ist.', C.textMuted, 600),
-      card('REALITÄT', 'Nur eine Aussage, die sich gedanklich durchdenken und einordnen lässt, verändert die Wahrnehmung nachhaltig.', C.accent2, 600),
+      card('ERWARTUNG', 'Fachbegriffe wirken professionell und signalisieren Kompetenz.', C.textMuted, 600),
+      card('REALITÄT', 'Unverständliche Begriffe wirken wie eine Hürde und schrecken eher ab, statt zu überzeugen.', C.accent2, 600),
     ),
-    keyLearning('Petty & Cacioppo: Unter hoher gedanklicher Beteiligung überzeugen starke, konkrete Argumente — schwache fallen durch.'),
+    keyLearning('Steve Krug, „Don’t Make Me Think“ (2000): Besucher wollen beim Lesen einer Website nicht nachdenken müssen.'),
     footer(),
   );
 
   // Slide 5 — Die Lösung
   const slide5 = slideRoot(
     badge('DIE LÖSUNG', C.accent2, 'rgba(0,194,184,0.12)'),
-    headline('Die Case Study schlägt das Testimonial', 54),
+    headline('Sag’s wie zu einem Freund', 58),
+    subline('Plain-Language-Prinzip (u.a. Plain Writing Act, USA, 2010 / plainlanguage.gov): Klare Alltagssprache statt Fachjargon senkt die Verständnishürde.'),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'row', alignItems: 'center', gap: '18px' } },
-      card('TESTIMONIAL', 'Ein Satz, kein Name, kein Kontext — wirkt wie Eigenlob in anderen Worten.', C.textMuted, 580),
-      card('CASE STUDY', 'Ausgangslage, Maßnahme und nachvollziehbares Ergebnis — mit echtem Namen und echter Situation.', C.accent2, 580),
+      card('FACHJARGON', '„Conversion-Optimierung des Funnels“ — klingt nach Fachabteilung, nicht nach Lösung.', C.textMuted, 580),
+      card('KLARE SPRACHE', '„Mehr Anfragen über deine Website“ — jeder versteht sofort, worum es geht.', C.accent2, 580),
     ),
-    keyLearning('Eine Case Study gibt dem Gehirn etwas zum Durchdenken — ein Testimonial nicht.'),
     footer(),
   );
 
   // Slide 6 — So setzt du es um
   const slide6 = slideRoot(
     badge('SO SETZT DU ES UM', C.text, C.cardBg),
-    headline('In 3 Schritten zur überzeugenden Case Study', 50),
+    headline('In 3 Schritten zu verständlichen Texten', 50),
     h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '18px' } },
-      numberedCard('01', 'Echten Namen und echte Branche nennen statt anonymes Zitat', C.accent2),
-      numberedCard('02', 'Konkrete Ausgangslage und Maßnahme beschreiben, nicht nur das Ergebnis', C.accent2),
-      numberedCard('03', 'Nur reale, belegbare Ergebnisse zeigen — keine erfundenen Zahlen', C.accent2),
+      numberedCard('01', 'Jeden Text mit den Augen eines Laien lesen — würde ein Freund das verstehen?', C.accent2),
+      numberedCard('02', 'Fachbegriffe durch ein konkretes Alltagswort ersetzen oder kurz erklären', C.accent2),
+      numberedCard('03', 'Echte Wörter wie „Anfrage“ oder „Termin“ statt „Lead“ oder „Conversion“ verwenden', C.accent2),
     ),
-    keyLearning('Ohne nachprüfbare Details bleibt auch die schönste Case Study nur ein weiteres Testimonial.', true),
+    keyLearning('Klarheit schlägt Fachvokabular — auf jeder Seite deiner Website.'),
     footer(),
   );
 
   // Slide 7 — Takeaways
   const learnings = [
-    { num: '01', text: 'Vage Lobeshymnen wirken austauschbar und werden überlesen.' },
-    { num: '02', text: 'Konkrete, nachvollziehbare Aussagen überzeugen nachhaltiger.' },
-    { num: '03', text: 'Eine Case Study mit Namen, Kontext und echtem Ergebnis schlägt jedes Testimonial.' },
+    { num: '01', text: 'Fachjargon wirkt für Insider selbstverständlich, für Besucher aber wie eine Hürde.' },
+    { num: '02', text: 'Der Curse of Knowledge lässt Expert:innen vergessen, wie es ist, einen Begriff nicht zu kennen.' },
+    { num: '03', text: 'Klare, alltagssprachliche Wörter senken die kognitive Last und überzeugen nachhaltiger als Fachbegriffe.' },
   ];
   const slide7 = slideRoot(
     badge('DIE TAKEAWAYS', C.text, C.cardBg),
@@ -271,7 +271,7 @@ async function main() {
           display: 'flex', fontSize: '46px', fontFamily: 'Manrope', fontWeight: 800, color: C.text,
           lineHeight: '1.22', letterSpacing: '-1px', textAlign: 'center',
         }
-      }, 'Erzählt deine Website schon echte Geschichten statt leerer Lobeshymnen?'),
+      }, 'Versteht ein Fremder deine Website auch ohne Fachwissen?'),
       h('span', {
         style: {
           display: 'flex', fontSize: '30px', fontFamily: 'Inter', fontWeight: 500, color: C.textSoft,
