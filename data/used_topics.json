@@ -237,6 +237,12 @@
       "topic": "Case Study statt Testimonial: Warum konkrete Argumente nachhaltiger ueberzeugen",
       "date_used": "2026-12-16",
       "summary": "Elaboration Likelihood Model (Richard E. Petty & John T. Cacioppo, 'Communication and Persuasion: Central and Peripheral Routes to Attitude Change', 1986): Unter hoher gedanklicher Beteiligung ueberzeugen starke, konkrete Argumente nachhaltiger als vage, generische Aussagen, die lediglich peripher verarbeitet werden. Praktische Konsequenz fuer Websites: eine Case Study mit echtem Namen, nachvollziehbarer Ausgangslage, Massnahme und realem Ergebnis schafft mehr Vertrauen als ein anonymes, austauschbares Testimonial."
+    },
+    {
+      "category": "Content & Storytelling",
+      "topic": "Du- statt Wir-Sprache: Warum nutzerzentrierte Formulierungen mehr ueberzeugen als Unternehmenssprech",
+      "date_used": "2026-12-20",
+      "summary": "Etabliertes UX-Writing-Prinzip, u.a. vertreten von der Nielsen Norman Group (Guidelines zu nutzerzentriertem Content / 'Writing for the Web') sowie den offiziellen Plain-Language-Richtlinien (plainlanguage.gov, US-Behoerdenstandard fuer klare, leserzentrierte Sprache): aktive, direkt adressierende Sprache ('Du bekommst...') wird von Leser:innen schneller als relevant fuer die eigene Situation eingeordnet als passive, unternehmenszentrierte Formulierungen ('Wir bieten...'). Praktische Konsequenz fuer Websites: Button-Texte, Headlines und erste Absaetze aus der Du-Perspektive statt der Wir-Perspektive formulieren."
     }
   ]
 }
