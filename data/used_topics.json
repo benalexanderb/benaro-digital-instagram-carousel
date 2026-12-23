@@ -243,6 +243,12 @@
       "topic": "Du- statt Wir-Sprache: Warum nutzerzentrierte Formulierungen mehr ueberzeugen als Unternehmenssprech",
       "date_used": "2026-12-20",
       "summary": "Etabliertes UX-Writing-Prinzip, u.a. vertreten von der Nielsen Norman Group (Guidelines zu nutzerzentriertem Content / 'Writing for the Web') sowie den offiziellen Plain-Language-Richtlinien (plainlanguage.gov, US-Behoerdenstandard fuer klare, leserzentrierte Sprache): aktive, direkt adressierende Sprache ('Du bekommst...') wird von Leser:innen schneller als relevant fuer die eigene Situation eingeordnet als passive, unternehmenszentrierte Formulierungen ('Wir bieten...'). Praktische Konsequenz fuer Websites: Button-Texte, Headlines und erste Absaetze aus der Du-Perspektive statt der Wir-Perspektive formulieren."
+    },
+    {
+      "category": "Mobile & Accessibility",
+      "topic": "Tastatur-Navigation & sichtbarer Fokus: Warum 'outline: none' Nutzer aussperrt",
+      "date_used": "2026-12-23",
+      "summary": "W3C Web Content Accessibility Guidelines (WCAG) 2.1: Erfolgskriterium 2.1.1 'Keyboard', Level A, verlangt, dass jede Funktion einer Website per Tastatur erreichbar ist; Erfolgskriterium 2.4.7 'Focus Visible', Level AA, verlangt einen sichtbaren Tastatur-Fokusindikator. Viele Websites entfernen den Browser-Standard-Fokusring per 'outline: none;' aus rein optischen Gruenden, ohne sichtbaren Ersatz zu setzen. Praktische Konsequenz: Fokusring nie ersatzlos entfernen, stattdessen mit ':focus-visible' einen kontrastreichen, bewusst gestalteten Ring definieren und die eigene Website testweise nur per Tab-Taste durchklicken."
     }
   ]
 }

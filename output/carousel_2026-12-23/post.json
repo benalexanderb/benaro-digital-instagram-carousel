@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-23",
+  "channelId": "6a65265be2638b94d7d55993",
+  "caption": "Ein einziges outline: none; macht deine Website für Tastatur-Nutzer:innen unsichtbar. Ohne sichtbaren Fokusring wissen sie nicht, wo sie sind, und brechen lautlos ab. WCAG 2.1 macht das zur Pflicht. Folge @benarodigital für mehr Website-Wissen.\n\n#Webdesign #UXDesign #Barrierefreiheit #Webagentur #WebsiteTipps",
+  "slides": [
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-23/slides/slide-01.png",
+      "altText": "Badge SELBSTTEST, Headline 'Navigier deine Website nur mit der Tab-Taste', darunter eine Reihe von drei Navigationselementen, das erste mit einem deutlich sichtbaren türkisen Fokusring markiert."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-23/slides/slide-02.png",
+      "altText": "Badge DIE ZIELGRUPPE, Headline 'Nicht jeder bedient deine Website mit der Maus', darunter drei Karten mit Icons für motorische Einschränkung, Screenreader-Nutzer:innen und Power-User."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-23/slides/slide-03.png",
+      "altText": "Badge DAS PROBLEM, Headline 'Ein einziger CSS-Befehl macht Nutzer blind für die Seite', darunter zwei Vergleichskarten: ein Button mit sichtbarem Fokusring und derselbe Button ohne Fokusring."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-23/slides/slide-04.png",
+      "altText": "Badge DER STANDARD, Headline 'Das ist kein Stilbruch - das ist ein Pflichtkriterium', darunter zwei Karten zu den WCAG-2.1-Kriterien 2.1.1 Keyboard und 2.4.7 Focus Visible."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-23/slides/slide-05.png",
+      "altText": "Badge DIE FOLGE, Headline 'So verlierst du Besucher - ohne es zu merken', darunter ein dreistufiger Ablauf: Tab drücken, kein Fokusring sichtbar, Besucher bricht ab."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-23/slides/slide-06.png",
+      "altText": "Badge DIE LÖSUNG, Headline 'Die Lösung ist einfacher als das Problem', darunter zwei Vergleichskarten FALSCH (outline: none ohne Ersatz) und RICHTIG (:focus-visible mit Kontrastring)."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-23/slides/slide-07.png",
+      "altText": "Badge DIE 3 TAKEAWAYS, Headline 'Was du diese Woche prüfen solltest', darunter drei nummerierte Lernkarten mit Fortschrittsbalken zu Tab-Test, outline: none und :focus-visible."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benalexanderb/benaro-digital-instagram-carousel/main/output/carousel_2026-12-23/slides/slide-08.png",
+      "altText": "Abschlussslide mit dem Benaro-Digital-Logo, der Frage 'Hast du deine Website schon mal nur mit Tab getestet?' und dem Hinweis, @benarodigital für mehr Website-Wissen zu folgen."
+    }
+  ]
+}

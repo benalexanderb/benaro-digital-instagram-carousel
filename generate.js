@@ -8,11 +8,11 @@ async function main() {
   const manropeDir = path.join(__dirname, 'node_modules/@fontsource/manrope/files');
   const interDir = path.join(__dirname, 'node_modules/@fontsource/inter/files');
   const fonts = [
-    ...[600, 700, 800].flatMap(w => [
+    ...[600, 700, 800].flatMap((w) => [
       { name: 'Manrope', weight: w, style: 'normal', data: fs.readFileSync(`${manropeDir}/manrope-latin-${w}-normal.woff`) },
       { name: 'Manrope', weight: w, style: 'normal', data: fs.readFileSync(`${manropeDir}/manrope-latin-ext-${w}-normal.woff`) },
     ]),
-    ...[400, 500, 600, 700].flatMap(w => [
+    ...[400, 500, 600, 700].flatMap((w) => [
       { name: 'Inter', weight: w, style: 'normal', data: fs.readFileSync(`${interDir}/inter-latin-${w}-normal.woff`) },
       { name: 'Inter', weight: w, style: 'normal', data: fs.readFileSync(`${interDir}/inter-latin-ext-${w}-normal.woff`) },
     ]),
@@ -35,7 +35,7 @@ async function main() {
   const W = 1080, H = 1350;
 
   const h = (type, props, ...ch) => ({
-    type, props: { ...props, children: ch.length === 1 ? ch[0] : ch.length === 0 ? undefined : ch }
+    type, props: { ...props, children: ch.length === 1 ? ch[0] : ch.length === 0 ? undefined : ch },
   });
 
   // === BD LOGO ===
@@ -53,251 +53,249 @@ async function main() {
     return h('img', { src, width, height: width * (46 / 86), style: { display: 'flex' } });
   }
 
+  function svgImg(svg, width, height, style = {}) {
+    const src = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
+    return h('img', { src, width, height, style: { display: 'flex', ...style } });
+  }
+
   // === REUSABLE COMPONENTS ===
   function badge(text, color = C.text, bgColor = C.cardBg) {
-    return h('div', { style: { display: 'flex', marginBottom: '24px' } },
-      h('span', {
-        style: {
-          display: 'flex', fontSize: '24px', fontFamily: 'Manrope', fontWeight: 700, letterSpacing: '3px',
-          color, backgroundColor: bgColor, padding: '12px 24px', borderRadius: '12px',
-          border: `1px solid ${C.cardBorder}`,
-        }
-      }, text),
+    return h('div', { style: { display: 'flex', marginBottom: '20px' } },
+      h('span', { style: { display: 'flex', fontFamily: 'Manrope', fontSize: '22px', fontWeight: 700, letterSpacing: '3px', color, backgroundColor: bgColor, padding: '10px 22px', borderRadius: '12px' } }, text),
     );
   }
 
-  function headline(text, size = 60) {
-    return h('span', {
-      style: {
-        display: 'flex', fontSize: `${size}px`, fontFamily: 'Manrope', fontWeight: 800,
-        color: C.text, lineHeight: '1.12', letterSpacing: '-1.5px', marginBottom: '14px',
-      }
-    }, text);
+  function headline(text, size = 62) {
+    return h('span', { style: { display: 'flex', fontFamily: 'Manrope', fontSize: `${size}px`, fontWeight: 800, color: C.text, lineHeight: '1.12', letterSpacing: '-1.2px' } }, text);
   }
 
   function subline(text) {
-    return h('span', {
-      style: {
-        display: 'flex', fontSize: '30px', fontFamily: 'Inter', fontWeight: 500,
-        color: C.textSoft, lineHeight: '1.45', marginBottom: '8px',
-      }
-    }, text);
+    return h('span', { style: { display: 'flex', fontFamily: 'Inter', fontSize: '28px', fontWeight: 500, color: C.textMuted, lineHeight: '1.5', marginTop: '14px' } }, text);
   }
 
   function keyLearning(text, danger = false) {
-    return h('div', {
-      style: {
-        display: 'flex', alignItems: 'center', gap: '18px',
-        backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`,
-        borderRadius: '18px', padding: '26px 30px', marginTop: 'auto',
-      }
-    },
+    return h('div', { style: { display: 'flex', alignItems: 'center', gap: '16px', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '16px', padding: '24px 28px', marginTop: 'auto' } },
       h('div', { style: { display: 'flex', width: '6px', minHeight: '44px', backgroundColor: danger ? C.red : C.accent2, borderRadius: '3px' } }),
-      h('span', { style: { display: 'flex', fontSize: '28px', fontFamily: 'Inter', fontWeight: 600, color: C.text, lineHeight: '1.4' } }, text),
+      h('span', { style: { display: 'flex', fontFamily: 'Inter', fontSize: '28px', fontWeight: 600, color: C.text, lineHeight: '1.4' } }, text),
     );
   }
 
   function footer() {
-    return h('div', { style: { display: 'flex', alignItems: 'center', gap: '12px', marginTop: '28px' } },
+    return h('div', { style: { display: 'flex', alignItems: 'center', gap: '12px', marginTop: '24px' } },
       bdLogoImg('rgba(255,255,255,0.55)', 34),
-      h('span', { style: { display: 'flex', fontSize: '24px', fontFamily: 'Inter', fontWeight: 500, color: C.textMuted } }, '@benarodigital'),
+      h('span', { style: { display: 'flex', fontFamily: 'Inter', fontSize: '24px', fontWeight: 500, color: C.textMuted } }, '@benarodigital'),
     );
   }
 
   function slideRoot(...children) {
-    return h('div', {
-      style: {
-        display: 'flex', flexDirection: 'column', width: W, height: H, padding: '70px',
-        backgroundColor: C.bg, fontFamily: 'Inter',
-      }
-    }, ...children);
+    return h('div', { style: { display: 'flex', flexDirection: 'column', width: W, height: H, padding: '70px', backgroundColor: C.bg, fontFamily: 'Inter' } }, ...children);
   }
 
-  function card(title, text, accentColor, minHeight) {
-    return h('div', {
-      style: {
-        display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', backgroundColor: C.cardBg,
-        border: `1px solid ${C.cardBorder}`, borderRadius: '20px', padding: '36px', gap: '18px',
-        ...(minHeight ? { minHeight: `${minHeight}px` } : {}),
-      }
-    },
-      h('span', { style: { display: 'flex', fontSize: '22px', fontFamily: 'Manrope', fontWeight: 700, letterSpacing: '2px', color: accentColor } }, title),
-      h('div', { style: { display: 'flex', width: '100%', height: '3px', backgroundColor: C.cardBorder, borderRadius: '2px' } }),
-      h('span', { style: { display: 'flex', fontSize: '29px', fontFamily: 'Inter', fontWeight: 500, color: C.textSoft, lineHeight: '1.42' } }, text),
-    );
-  }
+  // === SLIDE 1: HOOK ===
+  const tabOrderSvg = `<svg width="860" height="300" viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+    <rect x="40" y="110" width="170" height="80" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+    <rect x="25" y="95" width="200" height="110" rx="20" fill="none" stroke="#00C2B8" stroke-width="5"/>
+    <rect x="35" y="85" width="220" height="130" rx="24" fill="none" stroke="#00C2B8" stroke-width="2" stroke-dasharray="2 10" opacity="0.5"/>
+    <rect x="345" y="110" width="170" height="80" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+    <rect x="650" y="110" width="170" height="80" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+    <line x1="225" y1="150" x2="330" y2="150" stroke="rgba(255,255,255,0.3)" stroke-width="3" stroke-dasharray="6 10"/>
+    <line x1="530" y1="150" x2="635" y2="150" stroke="rgba(255,255,255,0.3)" stroke-width="3" stroke-dasharray="6 10"/>
+    <circle cx="125" cy="150" r="10" fill="#2952FF"/>
+    <circle cx="430" cy="150" r="10" fill="rgba(255,255,255,0.25)"/>
+    <circle cx="735" cy="150" r="10" fill="rgba(255,255,255,0.25)"/>
+  </svg>`;
 
-  function numberedCard(num, text, color) {
-    return h('div', {
-      style: {
-        display: 'flex', alignItems: 'center', gap: '22px', padding: '26px 30px',
-        backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '18px',
-      }
-    },
-      h('span', { style: { display: 'flex', fontSize: '42px', fontFamily: 'Manrope', fontWeight: 800, color, minWidth: '64px' } }, num),
-      h('span', { style: { display: 'flex', fontSize: '27px', fontFamily: 'Inter', fontWeight: 600, color: C.text, lineHeight: '1.35' } }, text),
-    );
-  }
-
-  // Wir-Satz (durchgestrichen) -> Du-Satz (accent2) als ein Vergleichspaar
-  function comparisonPair(wir, du) {
-    return h('div', {
-      style: {
-        display: 'flex', flexDirection: 'column', gap: '12px', padding: '26px 30px',
-        backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '18px',
-      }
-    },
-      h('span', {
-        style: {
-          display: 'flex', fontSize: '26px', fontFamily: 'Inter', fontWeight: 500,
-          color: 'rgba(255,255,255,0.38)', textDecoration: 'line-through', lineHeight: '1.3',
-        }
-      }, wir),
-      h('span', {
-        style: {
-          display: 'flex', fontSize: '28px', fontFamily: 'Inter', fontWeight: 600,
-          color: C.accent2, lineHeight: '1.3',
-        }
-      }, du),
-    );
-  }
-
-  // === SLIDES ===
-
-  // Slide 1 — Hook
   const slide1 = slideRoot(
-    badge('SCHREIB-FEHLER', C.text, C.cardBg),
-    headline('Deine Website redet über sich selbst – nicht mit dir', 54),
-    subline('Wer in Wir-Sätzen schreibt, zwingt Besucher:innen zur Übersetzungsarbeit – bevor sie überhaupt verstehen, was sie davon haben.'),
-    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' } },
-      h('div', {
-        style: {
-          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '26px',
-          width: '100%', minHeight: '560px', padding: '50px',
-          borderRadius: '28px', border: `1px solid ${C.cardBorder}`, backgroundColor: 'rgba(255,255,255,0.03)',
-        }
-      },
-        h('span', {
-          style: {
-            display: 'flex', fontSize: '38px', fontFamily: 'Manrope', fontWeight: 700, color: C.textMuted,
-            textDecoration: 'line-through', textAlign: 'center', lineHeight: '1.3',
-          }
-        }, '„Wir bieten innovative Lösungen für Ihr Unternehmen.“'),
-        h('div', { style: { display: 'flex', padding: '14px 28px', borderRadius: '12px', backgroundColor: 'rgba(239,68,68,0.12)' } },
-          h('span', { style: { display: 'flex', fontSize: '24px', fontFamily: 'Inter', fontWeight: 600, color: C.red } }, 'spricht nicht zu dir'),
-        ),
-      ),
+    badge('SELBSTTEST'),
+    headline('Navigier deine Website nur mit der Tab-Taste.'),
+    subline('Keine Maus. Keine Berührung. Nur Tastatur. Die meisten Websites scheitern genau hier.'),
+    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center' } },
+      h('div', { style: { display: 'flex', justifyContent: 'center' } }, svgImg(tabOrderSvg, 860, 300)),
     ),
+    keyLearning('Probier es gleich selbst: einmal Tab drücken, schauen, ob du siehst, wo du bist.'),
     footer(),
   );
 
-  // Slide 2 — Wir-Sprech erkennen
+  // === SLIDE 2: WER NUTZT TASTATUR-NAVIGATION ===
+  function userCard(iconSvg, title, desc) {
+    return h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '20px', padding: '26px', gap: '14px' } },
+      h('div', { style: { display: 'flex', width: '56px', height: '56px', borderRadius: '14px', backgroundColor: 'rgba(0,194,184,0.14)', alignItems: 'center', justifyContent: 'center' } }, iconSvg),
+      h('span', { style: { display: 'flex', fontFamily: 'Manrope', fontSize: '26px', fontWeight: 700, color: C.text, lineHeight: '1.3' } }, title),
+      h('span', { style: { display: 'flex', fontFamily: 'Inter', fontSize: '22px', fontWeight: 500, color: C.textMuted, lineHeight: '1.4' } }, desc),
+    );
+  }
+  const iconMotor = `<svg width="28" height="28" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="10" fill="none" stroke="#00C2B8" stroke-width="3"/><circle cx="14" cy="14" r="3.5" fill="#00C2B8"/></svg>`;
+  const iconSound = `<svg width="28" height="28" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="12" width="4" height="8" rx="2" fill="#00C2B8"/><rect x="12" y="6" width="4" height="20" rx="2" fill="#00C2B8"/><rect x="21" y="9" width="4" height="14" rx="2" fill="#00C2B8"/></svg>`;
+  const iconBolt = `<svg width="28" height="28" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><path d="M15 2L5 16H13L11 26L23 10H15L17 2Z" fill="#00C2B8"/></svg>`;
+
   const slide2 = slideRoot(
-    badge('WIR-SPRECH', C.text, C.cardBg),
-    headline('Diese Sätze kennst du von fast jeder Website', 52),
-    subline('Drei typische Formulierungen, die über das Unternehmen sprechen – nicht über deinen Nutzen.'),
-    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '18px' } },
-      h('div', { style: { display: 'flex', alignItems: 'center', gap: '16px', padding: '22px 30px', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '16px' } },
-        h('span', { style: { display: 'flex', fontSize: '28px', fontFamily: 'Inter', fontWeight: 500, color: 'rgba(255,255,255,0.4)', textDecoration: 'line-through' } }, '„Wir bieten innovative Lösungen.“'),
-      ),
-      h('div', { style: { display: 'flex', alignItems: 'center', gap: '16px', padding: '22px 30px', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '16px' } },
-        h('span', { style: { display: 'flex', fontSize: '28px', fontFamily: 'Inter', fontWeight: 500, color: 'rgba(255,255,255,0.4)', textDecoration: 'line-through' } }, '„Unsere Expertise seit 15 Jahren.“'),
-      ),
-      h('div', { style: { display: 'flex', alignItems: 'center', gap: '16px', padding: '22px 30px', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '16px' } },
-        h('span', { style: { display: 'flex', fontSize: '28px', fontFamily: 'Inter', fontWeight: 500, color: 'rgba(255,255,255,0.4)', textDecoration: 'line-through' } }, '„Wir legen großen Wert auf Qualität.“'),
+    badge('DIE ZIELGRUPPE'),
+    headline('Nicht jeder bedient deine Website mit der Maus.'),
+    subline('Für diese Nutzer:innen ist die Tastatur kein Komfort, sondern der einzige Weg.'),
+    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center' } },
+      h('div', { style: { display: 'flex', gap: '16px' } },
+        userCard(svgImg(iconMotor, 28, 28), 'Motorische Einschränkung', 'Maus oft nicht präzise nutzbar'),
+        userCard(svgImg(iconSound, 28, 28), 'Screenreader-Nutzer:innen', 'navigieren rein über Tastatur'),
+        userCard(svgImg(iconBolt, 28, 28), 'Power-User', 'schneller per Tastatur unterwegs'),
       ),
     ),
-    keyLearning('Jeder dieser Sätze beschreibt das Unternehmen – keiner sagt dir, was dein Besuch bringt.', true),
+    keyLearning('Alle drei Gruppen verlassen sich auf ein sichtbares Tastatur-Signal.'),
     footer(),
   );
 
-  // Slide 3 — Das Prinzip
+  // === SLIDE 3: DAS PROBLEM - outline:none ===
+  function focusButton(withRing) {
+    return h('div', { style: { display: 'flex', position: 'relative', alignItems: 'center', justifyContent: 'center' } },
+      withRing ? h('div', { style: { display: 'flex', position: 'absolute', width: '184px', height: '84px', borderRadius: '18px', border: '4px solid #00C2B8' } }) : undefined,
+      h('div', { style: { display: 'flex', width: '160px', height: '60px', borderRadius: '14px', backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center' } },
+        h('span', { style: { display: 'flex', fontFamily: 'Inter', fontSize: '20px', fontWeight: 600, color: C.text } }, 'Kontakt'),
+      ),
+    );
+  }
+  function stateCard(label, color, withRing) {
+    return h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', alignItems: 'center', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '20px', padding: '36px 20px', gap: '28px' } },
+      h('span', { style: { display: 'flex', fontFamily: 'Manrope', fontSize: '22px', fontWeight: 700, letterSpacing: '2px', color } }, label),
+      focusButton(withRing),
+    );
+  }
+
   const slide3 = slideRoot(
-    badge('DAS PRINZIP', C.accent2, 'rgba(0,194,184,0.12)'),
-    headline('Nutzerzentrierte Sprache verkürzt den Weg zum Verständnis', 46),
-    subline('Etabliertes UX-Writing-Prinzip, u. a. vertreten von der Nielsen Norman Group und den offiziellen Plain-Language-Richtlinien (plainlanguage.gov).'),
-    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'row', alignItems: 'center', gap: '18px' } },
-      card('WIR-SPRECH', '„Wir bieten innovative Lösungen für Ihr Unternehmen.“', C.textMuted, 540),
-      card('DU-SPRACHE', '„Du bekommst eine Lösung, die zu deinem Unternehmen passt.“', C.accent2, 540),
+    badge('DAS PROBLEM'),
+    headline('Ein einziger CSS-Befehl macht Nutzer blind für die Seite.'),
+    subline('"outline: none;" entfernt den Fokusring - meist nur, weil er optisch störte.'),
+    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center' } },
+      h('div', { style: { display: 'flex', gap: '16px' } },
+        stateCard('MIT FOKUSRING', C.accent2, true),
+        stateCard('OHNE FOKUSRING', C.textMuted, false),
+      ),
     ),
+    keyLearning('Ohne Ring sieht niemand per Tastatur, wo er sich gerade befindet.', true),
     footer(),
   );
 
-  // Slide 4 — Drei Beispielpaare
+  // === SLIDE 4: DER STANDARD (WCAG) ===
+  function reqCard(level, title, desc) {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '20px', padding: '28px', gap: '12px' } },
+      h('div', { style: { display: 'flex' } },
+        h('span', { style: { display: 'flex', fontFamily: 'Manrope', fontSize: '20px', fontWeight: 700, letterSpacing: '2px', color: '#14161A', backgroundColor: C.gold, padding: '8px 18px', borderRadius: '10px' } }, level),
+      ),
+      h('span', { style: { display: 'flex', fontFamily: 'Manrope', fontSize: '28px', fontWeight: 700, color: C.text, lineHeight: '1.3' } }, title),
+      h('span', { style: { display: 'flex', fontFamily: 'Inter', fontSize: '24px', fontWeight: 500, color: C.textMuted, lineHeight: '1.4' } }, desc),
+    );
+  }
+
   const slide4 = slideRoot(
-    badge('3 BEISPIELE', C.text, C.cardBg),
-    headline('Dieselbe Aussage – einmal umgeschrieben', 50),
-    subline('Oben durchgestrichen: Wir-Sprech. Darunter: dieselbe Aussage in Du-Sprache.'),
-    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '16px' } },
-      comparisonPair('„Wir bieten innovative Lösungen.“', 'Du bekommst eine Lösung, die zu dir passt.'),
-      comparisonPair('„Unsere Expertise seit 15 Jahren.“', 'Du profitierst von 15 Jahren Erfahrung.'),
-      comparisonPair('„Wir legen großen Wert auf Qualität.“', 'Du bekommst ein Ergebnis, auf das du dich verlassen kannst.'),
+    badge('DER STANDARD'),
+    headline('Das ist kein Stilbruch - das ist ein Pflichtkriterium.', 56),
+    subline('Die W3C Web Content Accessibility Guidelines (WCAG) 2.1 regeln genau das.'),
+    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center' } },
+      h('div', { style: { display: 'flex', flexDirection: 'column', gap: '20px' } },
+        reqCard('LEVEL A - 2.1.1', 'Keyboard', 'Jede Funktion der Website muss per Tastatur erreichbar sein.'),
+        reqCard('LEVEL AA - 2.4.7', 'Focus Visible', 'Der Tastatur-Fokus muss für Besucher:innen sichtbar sein.'),
+      ),
     ),
+    keyLearning('WCAG 2.1, W3C - zwei feste Kriterien, kein Interpretationsspielraum.'),
     footer(),
   );
 
-  // Slide 5 — Warum es wirkt
+  // === SLIDE 5: DIE FOLGE (Flow) ===
+  function flowStep(num, text, danger = false) {
+    return h('div', { style: { display: 'flex', alignItems: 'center', gap: '20px', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '18px', padding: '22px 26px' } },
+      h('span', { style: { display: 'flex', fontFamily: 'Manrope', fontSize: '32px', fontWeight: 800, color: danger ? C.red : C.accent2, minWidth: '50px' } }, num),
+      h('span', { style: { display: 'flex', fontFamily: 'Inter', fontSize: '27px', fontWeight: 600, color: C.text, lineHeight: '1.3' } }, text),
+    );
+  }
+  function connector() {
+    return h('div', { style: { display: 'flex', justifyContent: 'center', padding: '2px 0' } },
+      h('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'center' } },
+        h('div', { style: { display: 'flex', width: '4px', height: '20px', backgroundColor: 'rgba(255,255,255,0.2)' } }),
+        h('div', { style: { display: 'flex', width: '0px', height: '0px', borderLeft: '9px solid transparent', borderRight: '9px solid transparent', borderTop: '11px solid rgba(255,255,255,0.2)' } }),
+      ),
+    );
+  }
+
   const slide5 = slideRoot(
-    badge('WARUM ES WIRKT', C.accent2, 'rgba(0,194,184,0.12)'),
-    headline('Du-Sprache spart dem Gehirn einen Schritt', 50),
-    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'row', alignItems: 'center', gap: '18px' } },
-      card('WIR-SATZ', 'Du musst selbst übersetzen, ob das für dich relevant ist.', C.textMuted, 560),
-      card('DU-SATZ', 'Die Relevanz für dich ist sofort erkennbar – ohne Umweg.', C.accent2, 560),
+    badge('DIE FOLGE'),
+    headline('So verlierst du Besucher - ohne es zu merken.'),
+    subline('Ein konkreter Ablauf, der sich auf vielen Websites jeden Tag wiederholt.'),
+    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center' } },
+      h('div', { style: { display: 'flex', flexDirection: 'column', gap: '2px' } },
+        flowStep('01', 'Besucher:in drückt Tab, um sich zu orientieren'),
+        connector(),
+        flowStep('02', 'Kein Fokusring sichtbar - Position unklar'),
+        connector(),
+        flowStep('03', 'Besucher:in bricht die Seite ab', true),
+      ),
     ),
-    keyLearning('Kein Stil-Detail, sondern ein etabliertes UX-Writing-Prinzip – u. a. von der Nielsen Norman Group und plainlanguage.gov.'),
+    keyLearning('Der Abbruch passiert lautlos - ganz ohne Fehlermeldung.', true),
     footer(),
   );
 
-  // Slide 6 — Auch bei Buttons & Headlines
+  // === SLIDE 6: DIE LOESUNG ===
+  function solutionCard(label, color, codeText, withRing) {
+    return h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '20px', padding: '26px', gap: '18px' } },
+      h('span', { style: { display: 'flex', fontFamily: 'Manrope', fontSize: '20px', fontWeight: 700, letterSpacing: '2px', color } }, label),
+      focusButton(withRing),
+      h('span', { style: { display: 'flex', fontFamily: 'Inter', fontSize: '19px', fontWeight: 500, color: C.textMuted, lineHeight: '1.4' } }, codeText),
+    );
+  }
+
   const slide6 = slideRoot(
-    badge('AUCH BEI MICROCOPY', C.text, C.cardBg),
-    headline('Der Unterschied zeigt sich schon im kleinsten Text', 46),
-    subline('Button-Texte und Zwischenüberschriften verraten die Perspektive genauso wie ganze Absätze.'),
-    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '16px' } },
-      comparisonPair('„Unser Angebot entdecken“', 'Entdecke dein Angebot.'),
-      comparisonPair('„Wir sind die richtige Wahl.“', 'Du triffst die richtige Wahl.'),
+    badge('DIE LÖSUNG'),
+    headline('Die Lösung ist einfacher als das Problem.'),
+    subline('Fokusring nie ganz entfernen - stattdessen bewusst und sichtbar gestalten.'),
+    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center' } },
+      h('div', { style: { display: 'flex', gap: '16px' } },
+        solutionCard('FALSCH', C.red, 'outline: none; ohne Ersatz gesetzt', false),
+        solutionCard('RICHTIG', C.accent2, ':focus-visible mit klarem Kontrastring', true),
+      ),
     ),
+    keyLearning(':focus-visible zeigt den Ring gezielt bei Tastatur-Nutzung an.'),
     footer(),
   );
 
-  // Slide 7 — Checkliste
+  // === SLIDE 7: TAKEAWAYS ===
+  function learningCard(num, text, pct) {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px', padding: '24px 28px', backgroundColor: C.cardBg, border: `1px solid ${C.cardBorder}`, borderRadius: '18px' } },
+      h('div', { style: { display: 'flex', alignItems: 'center', gap: '18px' } },
+        h('span', { style: { display: 'flex', fontFamily: 'Manrope', fontSize: '38px', fontWeight: 800, color: pct === 100 ? C.accent2 : C.text, minWidth: '58px' } }, num),
+        h('span', { style: { display: 'flex', fontFamily: 'Inter', fontSize: '26px', fontWeight: 600, color: C.text, lineHeight: '1.35' } }, text),
+      ),
+      h('div', { style: { display: 'flex', height: '6px', backgroundColor: 'rgba(255,255,255,0.12)', borderRadius: '3px' } },
+        h('div', { style: { display: 'flex', width: `${pct}%`, height: '6px', backgroundColor: pct === 100 ? C.accent2 : C.text, borderRadius: '3px' } }),
+      ),
+    );
+  }
+
   const slide7 = slideRoot(
-    badge('DIE CHECKLISTE', C.text, C.cardBg),
-    headline('So findest du Wir-Sätze auf deiner Website', 48),
-    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', gap: '18px' } },
-      numberedCard('01', 'Button-Texte prüfen: Steht da "unser Angebot" oder "dein Vorteil"?', C.accent2),
-      numberedCard('02', 'Startseiten-Headline prüfen: Beginnt sie mit Wir oder mit Du?', C.accent2),
-      numberedCard('03', 'Ersten Absatz prüfen: Geht es zuerst um das Unternehmen oder um deinen Nutzen?', C.accent2),
+    badge('DIE 3 TAKEAWAYS'),
+    headline('Was du diese Woche prüfen solltest.', 56),
+    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center' } },
+      h('div', { style: { display: 'flex', flexDirection: 'column', gap: '18px' } },
+        learningCard('01', 'Einmal selbst nur per Tab durch die ganze Seite klicken', 34),
+        learningCard('02', 'outline: none niemals ohne sichtbaren Ersatz einsetzen', 67),
+        learningCard('03', ':focus-visible mit klarem Kontrast zum Hintergrund definieren', 100),
+      ),
     ),
-    keyLearning('Drei Stellen reichen für eine erste Einschätzung – Startseite, Leistungsseite, Kontaktseite.'),
+    keyLearning('WCAG 2.1, Kriterien 2.1.1 und 2.4.7 - offizieller W3C-Standard.'),
     footer(),
   );
 
-  // Slide 8 — CTA
+  // === SLIDE 8: CTA ===
   const slide8 = slideRoot(
-    h('div', { style: { display: 'flex', flex: '1', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: '36px', textAlign: 'center' } },
-      bdLogoImg(C.text, 96),
-      h('span', {
-        style: {
-          display: 'flex', fontSize: '44px', fontFamily: 'Manrope', fontWeight: 800, color: C.text,
-          lineHeight: '1.22', letterSpacing: '-1px', textAlign: 'center',
-        }
-      }, 'Spricht deine Website mit dir – oder nur über sich selbst?'),
-      h('span', {
-        style: {
-          display: 'flex', fontSize: '30px', fontFamily: 'Inter', fontWeight: 500, color: C.textSoft,
-          lineHeight: '1.5', textAlign: 'center',
-        }
-      }, 'Folge @benarodigital für mehr Website-Wissen, das wirkt.'),
+    h('div', { style: { display: 'flex', flexDirection: 'column', flex: '1', justifyContent: 'center', alignItems: 'center', gap: '36px', textAlign: 'center' } },
+      bdLogoImg(C.text, 120),
+      h('span', { style: { display: 'flex', fontFamily: 'Manrope', fontSize: '46px', fontWeight: 800, color: C.text, lineHeight: '1.25', textAlign: 'center' } },
+        'Hast du deine Website schon mal nur mit Tab getestet?'),
+      h('span', { style: { display: 'flex', fontFamily: 'Inter', fontSize: '28px', fontWeight: 500, color: C.textSoft, lineHeight: '1.5', textAlign: 'center' } },
+        'Folge @benarodigital für mehr Website-Wissen.'),
     ),
     footer(),
   );
 
   const slides = [slide1, slide2, slide3, slide4, slide5, slide6, slide7, slide8];
 
-  const outDir = path.join(__dirname, 'output', 'carousel_2026-12-20', 'slides');
-  fs.mkdirSync(outDir, { recursive: true });
-
+  const outDir = path.join(__dirname, `output/carousel_${process.env.CAROUSEL_DATE}/slides`);
   for (let i = 0; i < slides.length; i++) {
     const svg = await satori(slides[i], { width: W, height: H, fonts });
     const resvg = new Resvg(svg, { fitTo: { mode: 'width', value: W } });
@@ -309,4 +307,4 @@ async function main() {
   console.log('All slides generated!');
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+main().catch((e) => { console.error(e); process.exit(1); });
